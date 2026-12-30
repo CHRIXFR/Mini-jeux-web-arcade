@@ -4,10 +4,8 @@ Ce plan prépare la mise en ligne sans la déclencher automatiquement. La public
 
 ## Version cible
 
-- Version fonctionnelle de l’artefact web préparé : `2.0.0`.
-- Prochaine version proposée : `2.0.0` pour la nouvelle base web modulaire.
-- Étiquette suggérée : `v2.0.0`.
-- Le changelog reste sous `[Unreleased]` tant que le commit de publication n’est pas créé.
+- La version de l’archive web est lue dans `package.json`.
+- Consigner les changements de chaque version dans `CHANGELOG.md` avant la publication.
 
 ## Pré-vol local
 
@@ -38,7 +36,7 @@ Si une régression bloquante apparaît :
 4. Documenter la régression dans `ROADMAP-REFONTE.md` et le changelog.
 5. Corriger sur une branche dédiée, puis refaire toute la pré-vol.
 
-Les anciennes clés de stockage ne doivent pas être supprimées pendant un retour arrière. La v2 lit uniquement `arcade_v2_*`; les anciennes données restent intactes mais ne sont pas migrées.
+La v2 écrit uniquement dans `arcade_v2_*`. En l’absence de valeur récente, elle lit les anciens records, le dernier jeu et l’ordre du catalogue sans modifier les clés historiques. Les conserver pendant un retour arrière.
 
 ## Conditions de clôture
 

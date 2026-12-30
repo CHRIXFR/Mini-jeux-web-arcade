@@ -60,18 +60,6 @@
     "testId": "game-match-3"
   },
   {
-    "id": "scrabble",
-    "name": "Scrabble",
-    "icon": "🔡",
-    "category": "mots",
-    "difficulty": "Expert",
-    "description": "Placez vos mots stratégiquement sur le plateau.",
-    "module": "games/scrabble/index.js",
-    "stylesheet": "games/scrabble/style.css",
-    "assets": ["games/data/French ODS dictionary.json"],
-    "testId": "game-scrabble"
-  },
-  {
     "id": "capitales",
     "name": "Capitales",
     "icon": "🌍",
@@ -82,6 +70,18 @@
     "stylesheet": "games/capitales/style.css",
     "assets": ["games/data/capitales.json", "games/data/world-map.min.svg", "images/flags/flags-manifest.json"],
     "testId": "game-capitales"
+  },
+  {
+    "id": "scrabble",
+    "name": "Scrabble",
+    "icon": "🔡",
+    "category": "mots",
+    "difficulty": "Expert",
+    "description": "Placez vos mots stratégiquement sur le plateau.",
+    "module": "games/scrabble/index.js",
+    "stylesheet": "games/scrabble/style.css",
+    "assets": ["games/data/French ODS dictionary.json"],
+    "testId": "game-scrabble"
   },
   {
     "id": "tetris",

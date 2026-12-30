@@ -8,6 +8,8 @@ Une collection de mini-jeux classiques, élégants et entièrement gratuits — 
 
 Utilisez Node.js 24 et npm depuis la racine du dépôt.
 
+Si le registre npm renvoie `UNABLE_TO_VERIFY_LEAF_SIGNATURE` sous Windows et que le certificat est approuvé par le système, exécutez `$env:NODE_USE_SYSTEM_CA='1'` dans la session PowerShell avant `npm ci`.
+
 ```sh
 npm ci
 npm start
@@ -55,7 +57,9 @@ Les rapports, journaux et captures générés restent dans `output/` en local. L
 
 ## Développement
 
-La v2 utilise des modules JavaScript natifs. Le catalogue est accessible sur `#/` et chaque jeu sur `#/jeu/<id>`. Le navigateur charge son module et son style à l’ouverture. Les scores et préférences de la v2 utilisent le préfixe `arcade_v2_`. Les anciennes sauvegardes restent intactes.
+La v2 utilise des modules JavaScript natifs. Le catalogue est accessible sur `#/` et chaque jeu sur `#/jeu/<id>`. Le navigateur charge son module et son style à l’ouverture. Les scores et préférences de la v2 utilisent le préfixe `arcade_v2_`. Les anciens records et l’ordre des jeux restent disponibles en lecture seule sur le même navigateur.
+
+Le site et les tests historiques partagent la police [Outfit](https://fonts.google.com/specimen/Outfit) au format WOFF2 dans [web/fonts/](web/fonts/) avec sa [licence SIL OFL](web/fonts/OFL.txt). Les images et la vidéo de l’avatar sont dans [web/images/avatar/](web/images/avatar/).
 
 Pour préparer un jeu, consultez le [contrat des modules](docs/ARCHITECTURE-WEB.md) et le [guide de contribution](docs/GAME-REFONTE-GUIDE.md). Pour prévisualiser les fichiers du générateur, exécutez la commande suivante.
 

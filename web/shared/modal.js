@@ -31,7 +31,7 @@ function createButton(className, id, text) {
   return button;
 }
 
-export function createModalService({ router }) {
+export function createModalService({ router, onResult }) {
   const goHome = (config) => {
     if (typeof config.onQuit === 'function') config.onQuit();
     else router.navigateHome();
@@ -110,6 +110,7 @@ export function createModalService({ router }) {
   }
 
   function over(config = {}) {
+    onResult?.(config);
     removeExisting();
     const dialog = document.createElement('div');
     dialog.id = 'game-over-modal';

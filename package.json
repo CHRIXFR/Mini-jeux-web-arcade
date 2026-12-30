@@ -1,6 +1,6 @@
 {
   "name": "mini-jeux-web-arcade",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Une collection de mini-jeux classiques, élégants et entièrement gratuits — jouables directement dans le navigateur, sans installation.",
   "private": true,
   "directories": {
