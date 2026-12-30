@@ -270,6 +270,9 @@
             border-radius: 12px;
             width: 90%;
             max-width: 600px;
+            max-height: 90vh;
+            box-sizing: border-box;
+            overflow-y: auto;
             border: 1px solid var(--border);
         }
 
@@ -284,6 +287,15 @@
             display: flex;
             justify-content: flex-end;
             gap: 1rem;
+        }
+
+        @media (max-width: 700px) {
+            header, .main-container { flex-direction: column; }
+            header, .editor, .modal-content { padding: 1rem; }
+            .sidebar { width: 100%; max-height: 32vh; }
+            .form-grid { grid-template-columns: minmax(0, 1fr); }
+            .form-group, .form-group > * { min-width: 0; }
+            .editor-actions, .editor-actions > div, .modal-actions { flex-wrap: wrap; }
         }
     </style>
 </head>
@@ -381,7 +393,7 @@
                     </div>
                 </div>
 
-                <div
+                <div class="editor-actions"
                     style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border);">
                     <div>
                         <span id="save-status"
@@ -642,23 +654,33 @@
 
         function renderTrackList() {
             const listEl = document.getElementById('track-list');
-            listEl.innerHTML = '';
+            listEl.replaceChildren();
             document.getElementById('track-count').textContent = tracks.length;
 
             tracks.forEach((track, index) => {
                 const li = document.createElement('li');
                 li.className = `track-item ${currentEditingIndex === index ? 'active' : ''}`;
-                li.onclick = () => loadTrackToEditor(index);
+                li.addEventListener('click', () => loadTrackToEditor(index));
 
-                li.innerHTML = `
-                    <div class="track-info">
-                        <div class="track-title">${track.titre || 'Sans titre'}</div>
-                        <div class="track-meta">${track.id} • ${track.bpm} BPM • ${track.notes ? track.notes.length : 0} notes</div>
-                    </div>
-                    <div class="track-actions">
-                        <button onclick="deleteTrack(event, ${index})" title="Supprimer">🗑️</button>
-                    </div>
-                `;
+                const info = document.createElement('div');
+                info.className = 'track-info';
+                const title = document.createElement('div');
+                title.className = 'track-title';
+                title.textContent = track.titre || 'Sans titre';
+                const meta = document.createElement('div');
+                meta.className = 'track-meta';
+                meta.textContent = `${track.id} • ${track.bpm} BPM • ${track.notes?.length ?? 0} notes`;
+                info.append(title, meta);
+
+                const actions = document.createElement('div');
+                actions.className = 'track-actions';
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.title = 'Supprimer';
+                remove.textContent = '🗑️';
+                remove.addEventListener('click', (event) => deleteTrack(event, index));
+                actions.append(remove);
+                li.append(info, actions);
                 listEl.appendChild(li);
             });
         }

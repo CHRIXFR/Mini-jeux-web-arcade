@@ -2,6 +2,13 @@
 
 Les changements notables du projet sont consignés ici. Les messages de commits `News:` restent affichés dans l’interface quand l’API GitHub est disponible, mais ce fichier constitue la référence versionnée.
 
+## [2.0.2] — 2026-12-30
+
+- Capitales conserve uniquement les éléments et attributs nécessaires au dessin de la carte, dans le site et son archive.
+- Le gestionnaire de partitions affiche les titres et métadonnées importés comme du texte.
+- Les tâches de test GitHub Actions ont uniquement accès au contenu du dépôt en lecture.
+- Renouvellement du cache hors ligne pour distribuer la correction de la carte.
+
 ## [2.0.1] — 2026-12-30
 
 - Retour du décor de l’accueil, de la borne, de l’aperçu de Tetris, de l’avatar et des cartes numérotées. Le portrait reste visible sans lecture vidéo.

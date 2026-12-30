@@ -3,34 +3,27 @@
     const MAP_ASSET_PATH = 'games/data/world-map.min.svg';
     const SVG_NS = 'http://www.w3.org/2000/svg';
 
-    function isSafeSvgUrl(value) {
-        const normalized = String(value || '').trim().toLowerCase();
-        return normalized && !normalized.startsWith('javascript:') && !normalized.startsWith('data:text/html');
-    }
+    // La carte locale ne contient que des tracés et des groupes, sans liens ni ressources externes.
+    const MAP_ELEMENTS = new Set(['svg', 'title', 'desc', 'g', 'path']);
+    const MAP_ATTRIBUTES = new Set(['xmlns', 'width', 'height', 'viewBox', 'id', 'class', 'd']);
 
     function sanitizeSvg(svgText) {
         const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
         const parserError = doc.querySelector('parsererror');
         const svg = doc.documentElement;
-        if (parserError || !svg || svg.namespaceURI !== SVG_NS || svg.tagName.toLowerCase() !== 'svg') {
+        if (parserError || !svg || svg.namespaceURI !== SVG_NS || svg.tagName !== 'svg') {
             throw new Error('SVG invalide');
         }
 
-        const blockedTags = 'script, foreignObject, iframe, object, embed, link, meta, style';
-        svg.querySelectorAll(blockedTags).forEach((node) => node.remove());
-
-        svg.querySelectorAll('*').forEach((node) => {
-            Array.from(node.attributes).forEach((attr) => {
-                const name = attr.name.toLowerCase();
-                if (name.startsWith('on')) {
-                    node.removeAttribute(attr.name);
-                    return;
-                }
-                if ((name === 'href' || name.endsWith(':href')) && !isSafeSvgUrl(attr.value)) {
-                    node.removeAttribute(attr.name);
-                }
-            });
-        });
+        for (const node of [svg, ...svg.querySelectorAll('*')]) {
+            if (node.namespaceURI !== SVG_NS || !MAP_ELEMENTS.has(node.tagName)) {
+                node.remove();
+                continue;
+            }
+            for (const attr of Array.from(node.attributes)) {
+                if (!MAP_ATTRIBUTES.has(attr.name)) node.removeAttributeNode(attr);
+            }
+        }
 
         return document.importNode(svg, true);
     }
