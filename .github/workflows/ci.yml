@@ -21,6 +21,13 @@ jobs:
       - run: npm run test:contracts
       - run: npx playwright install --with-deps chromium
       - run: npm run test:web -- --workers=1
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-web
+          path: output/tests/web/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Auditer les 16 jeux
         shell: bash
         run: |
@@ -40,6 +47,10 @@ jobs:
   # Les références visuelles historiques ont été produites sous Windows.
   legacy:
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [desktop-chrome-1080p, desktop-chrome-1440p, desktop-chrome-2160p, mobile-samsung-a51-portrait]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,4 +59,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install chromium
-      - run: npm run test:e2e -- --workers=1 --update-snapshots=none
+      - run: npm run test:e2e -- --project=${{ matrix.project }} --workers=1 --update-snapshots=none
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-${{ matrix.project }}
+          path: output/reports/legacy/
+          if-no-files-found: ignore
+          retention-days: 7

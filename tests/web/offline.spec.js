@@ -1,5 +1,32 @@
 const { test, expect } = require('@playwright/test');
 
+test('la mise à jour affiche la v2 même si le navigateur a conservé la v1', async ({ page, context }) => {
+  await page.goto('/?test=true');
+  await page.evaluate(async () => {
+    const previous = await caches.open('arcade-core-v2026-05-01-3');
+    for (const url of ['./', './index.html']) {
+      await previous.put(
+        url,
+        new Response('<title>Ancien accueil</title>', { headers: { 'Content-Type': 'text/html' } })
+      );
+    }
+    const otherSite = await caches.open('arcade-core-other');
+    await otherSite.put('/other/index.html', new Response('Autre site'));
+    localStorage.setItem('arcade_theme_fixed', 'dark');
+  });
+  await page.goto('/');
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await page.reload();
+  await expect(page.locator('.game-card')).toHaveCount(16);
+  const cacheNames = await page.evaluate(() => caches.keys());
+  expect(cacheNames).not.toContain('arcade-core-v2026-05-01-3');
+  expect(cacheNames).toContain('arcade-core-other');
+  await context.setOffline(true);
+  await page.goto('/?source=pwa');
+  await expect(page.locator('.game-card')).toHaveCount(16);
+  expect(await page.evaluate(() => localStorage.getItem('arcade_theme_fixed'))).toBe('dark');
+});
+
 test('la base web reste jouable hors ligne après préparation du cache', async ({ page, context }) => {
   await page.goto('/');
   await page.waitForSelector('.games-grid');
