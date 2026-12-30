@@ -8,12 +8,8 @@ Ce document définit la procédure pour tester le projet localement et analyser 
 Comme le projet utilise des requêtes `fetch` (dictionnaires), il doit être servi par un serveur HTTP.
 
 1.  Ouvrir un terminal dans la racine du projet.
-2.  Lancer un serveur rapide avec Node.js (via `npx`) :
-    ```powershell
-    npx serve .
-    ```
-    *Note : Si `serve` n'est pas installé, npx le téléchargera temporairement.*
-3.  Noter l'URL locale fournie (généralement `http://localhost:8080`).
+2.  Exécuter `npm ci` puis `npm start`.
+3.  Ouvrir `http://localhost:8081/`.
 
 ## 2. Analyse Lighthouse
 1.  Ouvrir le navigateur (Chrome ou Edge) à l'adresse du serveur local.

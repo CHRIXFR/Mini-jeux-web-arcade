@@ -1,0 +1,495 @@
+/* ========================================================================
+   REFONTE DIRECTION B — 421 / DICE DECISION PROTOCOL
+   ======================================================================== */
+
+body.in-game.game-421 .d421-game-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 0.38fr);
+  gap: clamp(0.9rem, 2.3vw, 1.5rem);
+  width: min(100%, 1280px);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(0.7rem, 2vw, 1.45rem) clamp(0.7rem, 2.6vw, 2rem) 2.8rem;
+  align-items: stretch;
+}
+
+body.in-game.game-421 .d421-main,
+body.in-game.game-421 .d421-help {
+  min-width: 0;
+  border: 1px solid rgba(74, 151, 190, 0.38);
+  border-radius: 1.2rem;
+  background: rgba(8, 26, 52, 0.76);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 20px 46px rgba(0, 0, 0, 0.2);
+}
+
+body.in-game.game-421 .d421-main {
+  width: 100%;
+  padding: clamp(0.85rem, 2vw, 1.3rem);
+}
+
+body.in-game.game-421 .d421-game {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 2vw, 1.35rem);
+  width: 100%;
+  color: #effbff;
+}
+
+body.in-game.game-421 .d421-session-header {
+  position: static;
+  z-index: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 0.38fr);
+  gap: 1.25rem;
+  padding: clamp(0.95rem, 2vw, 1.3rem);
+  border: 1px solid rgba(91, 194, 222, 0.42);
+  border-radius: 1.05rem;
+  background: linear-gradient(135deg, rgba(8, 30, 58, 0.96), rgba(4, 17, 37, 0.94));
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body.in-game.game-421 .d421-kicker,
+body.in-game.game-421 .d421-panel-kicker {
+  margin: 0 0 0.42rem;
+  color: #65d4ea;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+body.in-game.game-421 .d421-title-row,
+body.in-game.game-421 .d421-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+body.in-game.game-421 .d421-title-row h1 {
+  margin: 0;
+  color: #f7f9ff;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+body.in-game.game-421 .d421-round-index,
+body.in-game.game-421 .d421-roll-badge {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.62rem;
+  border: 1px solid rgba(101, 212, 234, 0.42);
+  border-radius: 0.5rem;
+  background: rgba(8, 56, 82, 0.48);
+  color: #b8f5ff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+body.in-game.game-421 .d421-session-copy {
+  max-width: 42rem;
+  margin: 0.55rem 0 0;
+  color: rgba(225, 235, 249, 0.7);
+  font-size: 0.87rem;
+  line-height: 1.45;
+}
+
+body.in-game.game-421 .d421-session-readout {
+  display: grid;
+  align-content: center;
+  justify-items: end;
+  gap: 0.18rem;
+  min-width: 0;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(101, 212, 234, 0.18);
+}
+
+body.in-game.game-421 .d421-readout-label {
+  color: rgba(225, 235, 249, 0.6);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.in-game.game-421 #d421-mode-value {
+  color: #ffe29b;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1;
+}
+
+body.in-game.game-421 .d421-turn-indicator {
+  max-width: 14rem;
+  color: #a9dce8;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-align: right;
+}
+
+body.in-game.game-421 .d421-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+body.in-game.game-421 .d421-telemetry-item {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(110, 190, 224, 0.2);
+  border-radius: 0.65rem;
+  background: rgba(2, 12, 28, 0.54);
+}
+
+body.in-game.game-421 .d421-telemetry-item span {
+  color: rgba(225, 235, 249, 0.56);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+body.in-game.game-421 .d421-telemetry-item strong {
+  overflow-wrap: anywhere;
+  color: #ffe08a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.98rem, 2vw, 1.3rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+body.in-game.game-421 .d421-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+}
+
+body.in-game.game-421 .d421-scoreboard[hidden] {
+  display: none;
+}
+
+body.in-game.game-421 .d421-player-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.72rem 0.82rem;
+  border: 1px solid rgba(110, 190, 224, 0.24);
+  border-radius: 0.7rem;
+  background: rgba(2, 12, 28, 0.54);
+}
+
+body.in-game.game-421 .d421-player-row.active {
+  border-color: #ffe08a;
+  background: rgba(91, 70, 31, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(255, 224, 138, 0.25) inset,
+    0 0 20px rgba(255, 224, 138, 0.08);
+}
+
+body.in-game.game-421 .d421-player-name {
+  overflow-wrap: anywhere;
+  color: rgba(225, 235, 249, 0.7);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.in-game.game-421 .d421-player-score {
+  color: #ffe08a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+body.in-game.game-421 .d421-tiebreak-badge {
+  grid-column: 1 / -1;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(255, 224, 138, 0.66);
+  border-radius: 0.65rem;
+  background: rgba(91, 70, 31, 0.36);
+  color: #ffe08a;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+body.in-game.game-421 .d421-dice-panel {
+  padding: clamp(0.85rem, 2vw, 1.2rem);
+  border: 1px solid rgba(74, 151, 190, 0.38);
+  border-radius: 1rem;
+  background: rgba(3, 15, 34, 0.62);
+}
+
+body.in-game.game-421 .d421-section-heading {
+  align-items: flex-start;
+  margin-bottom: 0.85rem;
+}
+
+body.in-game.game-421 .d421-section-heading h2,
+body.in-game.game-421 .d421-help-heading h2 {
+  margin: 0;
+  color: #f7f9ff;
+  font-size: clamp(1.08rem, 2.1vw, 1.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+body.in-game.game-421 .d421-dice-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.55rem, 1.5vw, 0.85rem);
+  margin: 0;
+}
+
+body.in-game.game-421 .d421-die-btn {
+  min-width: 0;
+  min-height: clamp(7rem, 14vw, 9.5rem);
+  border: 1px solid rgba(101, 212, 234, 0.35);
+  border-radius: 0.9rem;
+  background: linear-gradient(145deg, rgba(21, 54, 89, 0.96), rgba(5, 22, 47, 0.96));
+  color: #f7fbff;
+  box-shadow:
+    0 14px 24px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 1;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+body.in-game.game-421 .d421-die-btn.is-ready {
+  cursor: pointer;
+}
+
+body.in-game.game-421 .d421-die-btn.is-ready:hover,
+body.in-game.game-421 .d421-die-btn.is-ready:focus-visible {
+  border-color: #65d4ea;
+  box-shadow:
+    0 0 0 2px rgba(101, 212, 234, 0.18) inset,
+    0 0 22px rgba(101, 212, 234, 0.16);
+}
+
+body.in-game.game-421 .d421-die-btn.is-held {
+  border-color: #ffe08a;
+  background: linear-gradient(145deg, rgba(111, 82, 31, 0.96), rgba(50, 35, 17, 0.96));
+  box-shadow:
+    0 0 0 2px rgba(255, 224, 138, 0.35) inset,
+    0 0 24px rgba(255, 224, 138, 0.2);
+  transform: translateY(-2px);
+}
+
+body.in-game.game-421 .d421-die-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+body.in-game.game-421 .d421-hold-hint {
+  margin: 0.68rem 0 0;
+  color: rgba(225, 235, 249, 0.58);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+body.in-game.game-421 .d421-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+body.in-game.game-421 .d421-actions button {
+  min-height: 2.75rem;
+}
+
+body.in-game.game-421 .d421-round-feedback {
+  min-height: 3rem;
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid rgba(101, 212, 234, 0.28);
+  border-radius: 0.7rem;
+  background: rgba(8, 56, 82, 0.28);
+  color: #dff7ff;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+body.in-game.game-421 .d421-help {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: fit-content;
+  padding: clamp(0.95rem, 2vw, 1.35rem);
+}
+
+body.in-game.game-421 .d421-help-list {
+  display: grid;
+  gap: 0.42rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.in-game.game-421 .d421-help-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(101, 212, 234, 0.12);
+  color: rgba(225, 235, 249, 0.68);
+  font-size: 0.78rem;
+}
+
+body.in-game.game-421 .d421-help-list li:last-child {
+  border-bottom: 0;
+}
+
+body.in-game.game-421 .d421-help-list strong {
+  color: #f0f6ff;
+  font-weight: 700;
+}
+
+body.in-game.game-421 .d421-help-list span {
+  color: #ffe08a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+body.in-game.game-421 .d421-help-note {
+  margin-top: auto;
+  padding: 0.95rem 1rem;
+  border-left: 2px solid #39cbe1;
+  background: rgba(3, 13, 30, 0.54);
+}
+
+body.in-game.game-421 .d421-help-note p {
+  margin: 0.45rem 0 0;
+  color: rgba(225, 235, 249, 0.68);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 950px) {
+  body.in-game.game-421 .d421-game-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  body.in-game.game-421 .d421-session-header {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  body.in-game.game-421 .d421-session-readout {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    padding: 0.75rem 0 0;
+    border-top: 1px solid rgba(101, 212, 234, 0.18);
+    border-left: 0;
+  }
+
+  body.in-game.game-421 .d421-turn-indicator {
+    max-width: none;
+    text-align: left;
+  }
+
+  body.in-game.game-421 .d421-telemetry {
+    grid-template-columns: 1fr;
+  }
+
+  body.in-game.game-421 .d421-scoreboard {
+    grid-template-columns: 1fr;
+  }
+
+  body.in-game.game-421 .d421-title-row,
+  body.in-game.game-421 .d421-section-heading {
+    align-items: flex-start;
+  }
+
+  body.in-game.game-421 .d421-die-btn {
+    min-height: 5.7rem;
+    font-size: 2.35rem;
+  }
+
+  body.in-game.game-421 .d421-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  body.in-game.game-421 .d421-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 950px) and (orientation: landscape) {
+  body.in-game.game-421 .d421-game-container {
+    padding-top: 0.45rem;
+    padding-bottom: 1.2rem;
+  }
+
+  body.in-game.game-421 .d421-session-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.8rem;
+    padding: 0.7rem;
+  }
+
+  body.in-game.game-421 .d421-session-copy {
+    display: none;
+  }
+
+  body.in-game.game-421 .d421-session-readout {
+    grid-template-columns: auto auto;
+    padding: 0 0 0 0.8rem;
+    border-top: 0;
+    border-left: 1px solid rgba(101, 212, 234, 0.18);
+  }
+
+  body.in-game.game-421 .d421-turn-indicator {
+    grid-column: 1 / -1;
+  }
+
+  body.in-game.game-421 .d421-help {
+    display: none;
+  }
+
+  body.in-game.game-421 .d421-telemetry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body.in-game.game-421 .d421-scoreboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.in-game.game-421 .d421-die-btn {
+    min-height: 5.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.in-game.game-421 .d421-die-btn,
+  body.in-game.game-421 .d421-game,
+  body.in-game.game-421 .d421-help {
+    transition: none;
+  }
+}

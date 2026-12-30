@@ -1,16 +1,30 @@
 {
   "name": "mini-jeux-web-arcade",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Une collection de mini-jeux classiques, élégants et entièrement gratuits — jouables directement dans le navigateur, sans installation.",
-  "main": "playwright.config.js",
+  "private": true,
   "directories": {
     "doc": "docs",
     "test": "tests"
   },
   "scripts": {
-    "test:e2e": "playwright test",
-    "test:resolutions": "playwright test tests/resolutions.spec.js",
-    "sync:flags": "node scripts/sync-flags.js"
+    "start": "npm run build:web && node scripts/playwright-static-server.js",
+    "start:legacy": "node scripts/playwright-static-server.js --legacy",
+    "test:e2e": "playwright test --config=tests/legacy/playwright.config.js",
+    "test:resolutions": "playwright test --config=tests/legacy/playwright.config.js tests/legacy/resolutions.spec.js",
+    "sync:flags": "node scripts/data/sync-flags.js",
+    "build:dictionary": "node scripts/data/convert-dictionary.js",
+    "build:blind-test-index": "node scripts/data/build-blind-test-index.js",
+    "audit:mobile-portrait": "node scripts/audit-mobile-portrait.js",
+    "audit:runtime": "node scripts/audit-runtime-performance.js",
+    "build:web": "node scripts/build-web-manifest.js",
+    "validate:web": "node scripts/validate-web-registry.js",
+    "test:contracts": "node --test tests/contracts/web-contracts.test.js",
+    "test:web": "playwright test",
+    "create:game": "node scripts/create-game.js",
+    "lint": "eslint web/app web/shared web/games scripts tests/contracts tests/web",
+    "format": "prettier --write web/app web/shared web/games/*/index.js web/games/*/style.css web/styles/*.css web/index.html web/install.html web/manifest.webmanifest web/service-worker.js scripts/*.js scripts/data/*.js tests/contracts tests/web playwright.config.js eslint.config.js",
+    "format:check": "prettier --check web/app web/shared web/games/*/index.js web/games/*/style.css web/styles/*.css web/index.html web/install.html web/manifest.webmanifest web/service-worker.js scripts/*.js scripts/data/*.js tests/contracts tests/web playwright.config.js eslint.config.js"
   },
   "repository": {
     "type": "git",
@@ -27,7 +41,10 @@
   "devDependencies": {
     "@playwright/test": "^1.59.1",
     "@types/node": "^25.6.0",
-    "flag-icons": "7.5.0"
+    "eslint": "^10.10.0",
+    "flag-icons": "7.5.0",
+    "globals": "^17.12.0",
+    "prettier": "^3.9.6"
   },
   "dependencies": {
     "js-chess-engine": "^0.5.1",

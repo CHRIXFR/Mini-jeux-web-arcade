@@ -36,8 +36,8 @@ Ce document définit les standards que tout agent doit respecter lors de la modi
 
 ## 6. Création ou évolution d'un jeu (templates obligatoires)
 Pour tout ajout ou modification d'un mini-jeu, utiliser conjointement :
-- **Logique (JS)** : [js-game-template.md](file:///c:/Users/chjeu/Documents/Codes/Codex/Mini-jeux-web-arcade/.agents/rules/js-game-template.md)
-- **Style (CSS)** : [css-game-template.md](file:///c:/Users/chjeu/Documents/Codes/Codex/Mini-jeux-web-arcade/.agents/rules/css-game-template.md)
+- **Logique (JS)** : [js-game-template.md](js-game-template.md)
+- **Style (CSS)** : [css-game-template.md](css-game-template.md)
 
 Ces deux documents sont indissociables pour garantir la cohérence de l'Arcade.
 

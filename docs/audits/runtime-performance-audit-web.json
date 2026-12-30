@@ -1,0 +1,960 @@
+{
+  "generatedAt": "2026-09-12T14:47:30.292Z",
+  "baseUrl": "http://127.0.0.1:8081/",
+  "environment": {
+    "browser": "Chromium headless",
+    "viewport": "1920x1080",
+    "externalApiRequests": "blocked for reproducibility",
+    "notes": "Baseline local desktop. Android WebView is outside this audit."
+  },
+  "budgets": {
+    "initialDomContentLoadedMs": 1500,
+    "gameMountMs": 2500,
+    "animatedP95FrameMs": 40,
+    "maxLongTaskMs": 200
+  },
+  "results": [
+    {
+      "gameId": "hangman",
+      "navigation": {
+        "domContentLoadedMs": 42.3,
+        "loadEventMs": 42.3,
+        "firstContentfulPaintMs": 44
+      },
+      "gameMountMs": 106.6,
+      "resources": {
+        "localCount": 22,
+        "localEncodedBytes": 232882,
+        "localTransferBytes": 239482,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 10.7,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 14.6,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 14.2,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 13.8,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          },
+          {
+            "name": "/games/pendu/style.css",
+            "durationMs": 6.4,
+            "encodedBytes": 11070,
+            "transferBytes": 11370
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 3476041,
+        "totalJsHeapBytes": 6191749,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "mots-meles",
+      "navigation": {
+        "domContentLoadedMs": 48.9,
+        "loadEventMs": 49.6,
+        "firstContentfulPaintMs": 84
+      },
+      "gameMountMs": 92.8,
+      "resources": {
+        "localCount": 21,
+        "localEncodedBytes": 238140,
+        "localTransferBytes": 244440,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 12.9,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 12.4,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 11.7,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/games/mots-meles/index.js",
+            "durationMs": 5.5,
+            "encodedBytes": 19690,
+            "transferBytes": 19990
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 13.4,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 5526384,
+        "totalJsHeapBytes": 8158352,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "paires",
+      "navigation": {
+        "domContentLoadedMs": 39.5,
+        "loadEventMs": 40.2,
+        "firstContentfulPaintMs": 132
+      },
+      "gameMountMs": 125.8,
+      "resources": {
+        "localCount": 22,
+        "localEncodedBytes": 230816,
+        "localTransferBytes": 237416,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 12.6,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 13.3,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 11.2,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 13.1,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          },
+          {
+            "name": "/games/paires/index.js",
+            "durationMs": 5.6,
+            "encodedBytes": 11589,
+            "transferBytes": 11889
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 5440779,
+        "totalJsHeapBytes": 9167583,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "sudoku",
+      "navigation": {
+        "domContentLoadedMs": 36.9,
+        "loadEventMs": 37.6,
+        "firstContentfulPaintMs": 136
+      },
+      "gameMountMs": 103.2,
+      "resources": {
+        "localCount": 21,
+        "localEncodedBytes": 239214,
+        "localTransferBytes": 245514,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 12.3,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 15.1,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 13.1,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/games/sudoku/index.js",
+            "durationMs": 6,
+            "encodedBytes": 18216,
+            "transferBytes": 18516
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 14.5,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 6191433,
+        "totalJsHeapBytes": 11048493,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "match-3",
+      "navigation": {
+        "domContentLoadedMs": 35.1,
+        "loadEventMs": 35.9,
+        "firstContentfulPaintMs": 108
+      },
+      "gameMountMs": 106.2,
+      "resources": {
+        "localCount": 21,
+        "localEncodedBytes": 249287,
+        "localTransferBytes": 255587,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 10.9,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 11.6,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/games/match-3/index.js",
+            "durationMs": 6.1,
+            "encodedBytes": 25774,
+            "transferBytes": 26074
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 9.6,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 12.4,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 8372356,
+        "totalJsHeapBytes": 11974580,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "capitales",
+      "navigation": {
+        "domContentLoadedMs": 41.4,
+        "loadEventMs": 42.2,
+        "firstContentfulPaintMs": 92
+      },
+      "gameMountMs": 110.2,
+      "resources": {
+        "localCount": 24,
+        "localEncodedBytes": 333335,
+        "localTransferBytes": 340535,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 13.4,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/games/data/world-map.min.svg",
+            "durationMs": 6.6,
+            "encodedBytes": 55875,
+            "transferBytes": 56175
+          },
+          {
+            "name": "/games/data/capitales.json",
+            "durationMs": 5.5,
+            "encodedBytes": 32896,
+            "transferBytes": 33196
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 15.3,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 14.9,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 8687898,
+        "totalJsHeapBytes": 12821762,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "scrabble",
+      "navigation": {
+        "domContentLoadedMs": 41.9,
+        "loadEventMs": 41.9,
+        "firstContentfulPaintMs": 96
+      },
+      "gameMountMs": 117.2,
+      "resources": {
+        "localCount": 21,
+        "localEncodedBytes": 275026,
+        "localTransferBytes": 281326,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 13.6,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/games/scrabble/index.js",
+            "durationMs": 7,
+            "encodedBytes": 51496,
+            "transferBytes": 51796
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 13.3,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 11,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 14.8,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 9359752,
+        "totalJsHeapBytes": 13695564,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "tetris",
+      "navigation": {
+        "domContentLoadedMs": 48.7,
+        "loadEventMs": 49.8,
+        "firstContentfulPaintMs": 136
+      },
+      "gameMountMs": 108.8,
+      "resources": {
+        "localCount": 21,
+        "localEncodedBytes": 249080,
+        "localTransferBytes": 255380,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 16.6,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 18.6,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/games/tetris/index.js",
+            "durationMs": 6.8,
+            "encodedBytes": 25915,
+            "transferBytes": 26215
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 14.9,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 18.2,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 11573251,
+        "totalJsHeapBytes": 15147311,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": true,
+      "animation": {
+        "frameCount": 55,
+        "averageMs": 17.57,
+        "p95Ms": 16.8,
+        "droppedFrames": 1
+      }
+    },
+    {
+      "gameId": "objets-caches",
+      "navigation": {
+        "domContentLoadedMs": 39.4,
+        "loadEventMs": 40.1,
+        "firstContentfulPaintMs": 84
+      },
+      "gameMountMs": 109.8,
+      "resources": {
+        "localCount": 21,
+        "localEncodedBytes": 240757,
+        "localTransferBytes": 247057,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 11.7,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 13,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 10.8,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/games/objets-caches/index.js",
+            "durationMs": 6.5,
+            "encodedBytes": 19960,
+            "transferBytes": 20260
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 13.6,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 12361306,
+        "totalJsHeapBytes": 17557714,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "blind-test",
+      "navigation": {
+        "domContentLoadedMs": 45.9,
+        "loadEventMs": 47.1,
+        "firstContentfulPaintMs": 64
+      },
+      "gameMountMs": 154.6,
+      "resources": {
+        "localCount": 22,
+        "localEncodedBytes": 360551,
+        "localTransferBytes": 367151,
+        "largest": [
+          {
+            "name": "/games/data/blind-test.json",
+            "durationMs": 8.3,
+            "encodedBytes": 123670,
+            "transferBytes": 123970
+          },
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 14.7,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 13.2,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 12.8,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 13.1,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 14773487,
+        "totalJsHeapBytes": 19643987,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "snake",
+      "navigation": {
+        "domContentLoadedMs": 40.7,
+        "loadEventMs": 41.4,
+        "firstContentfulPaintMs": 100
+      },
+      "gameMountMs": 116.4,
+      "resources": {
+        "localCount": 21,
+        "localEncodedBytes": 243259,
+        "localTransferBytes": 249559,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 12.8,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 15.2,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 12.7,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/games/snake/index.js",
+            "durationMs": 6.6,
+            "encodedBytes": 19256,
+            "transferBytes": 19556
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 13.7,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 17119304,
+        "totalJsHeapBytes": 22400284,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": true,
+      "animation": {
+        "frameCount": 53,
+        "averageMs": 17.92,
+        "p95Ms": 16.8,
+        "droppedFrames": 1
+      }
+    },
+    {
+      "gameId": "neon-pulse",
+      "navigation": {
+        "domContentLoadedMs": 39.4,
+        "loadEventMs": 39.4,
+        "firstContentfulPaintMs": 44
+      },
+      "gameMountMs": 95.2,
+      "resources": {
+        "localCount": 21,
+        "localEncodedBytes": 256525,
+        "localTransferBytes": 262825,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 12.7,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/games/neon-pulse/index.js",
+            "durationMs": 6.5,
+            "encodedBytes": 34918,
+            "transferBytes": 35218
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 12,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 11.9,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 14.5,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 15254619,
+        "totalJsHeapBytes": 21512675,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": true,
+      "animation": {
+        "frameCount": 55,
+        "averageMs": 18.18,
+        "p95Ms": 33.3,
+        "droppedFrames": 3
+      }
+    },
+    {
+      "gameId": "421",
+      "navigation": {
+        "domContentLoadedMs": 41.7,
+        "loadEventMs": 41.7,
+        "firstContentfulPaintMs": 44
+      },
+      "gameMountMs": 98.2,
+      "resources": {
+        "localCount": 21,
+        "localEncodedBytes": 246497,
+        "localTransferBytes": 252797,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 12.4,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 13.8,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/games/421/index.js",
+            "durationMs": 5.8,
+            "encodedBytes": 25194,
+            "transferBytes": 25494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 13.8,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 13.6,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 17527202,
+        "totalJsHeapBytes": 22964270,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "uno",
+      "navigation": {
+        "domContentLoadedMs": 43.1,
+        "loadEventMs": 44.2,
+        "firstContentfulPaintMs": 156
+      },
+      "gameMountMs": 130.1,
+      "resources": {
+        "localCount": 21,
+        "localEncodedBytes": 269576,
+        "localTransferBytes": 275876,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 13.5,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/games/uno/index.js",
+            "durationMs": 6.5,
+            "encodedBytes": 43656,
+            "transferBytes": 43956
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 15.4,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 12.8,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/games/uno/style.css",
+            "durationMs": 6.8,
+            "encodedBytes": 16269,
+            "transferBytes": 16569
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 15925014,
+        "totalJsHeapBytes": 23664850,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "suite-logique",
+      "navigation": {
+        "domContentLoadedMs": 44.9,
+        "loadEventMs": 44.9,
+        "firstContentfulPaintMs": 76
+      },
+      "gameMountMs": 101.9,
+      "resources": {
+        "localCount": 21,
+        "localEncodedBytes": 253159,
+        "localTransferBytes": 259459,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 13.4,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/games/suite-logique/index.js",
+            "durationMs": 6.8,
+            "encodedBytes": 31875,
+            "transferBytes": 32175
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 16,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 16,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          },
+          {
+            "name": "/styles/game-shell.css",
+            "durationMs": 16,
+            "encodedBytes": 15993,
+            "transferBytes": 16293
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 17975056,
+        "totalJsHeapBytes": 24334656,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "echecs",
+      "navigation": {
+        "domContentLoadedMs": 43,
+        "loadEventMs": 43.7,
+        "firstContentfulPaintMs": 136
+      },
+      "gameMountMs": 129.7,
+      "resources": {
+        "localCount": 22,
+        "localEncodedBytes": 273534,
+        "localTransferBytes": 280134,
+        "largest": [
+          {
+            "name": "/styles/compatibility.css",
+            "durationMs": 14.1,
+            "encodedBytes": 102097,
+            "transferBytes": 102397
+          },
+          {
+            "name": "/games/echecs/index.js",
+            "durationMs": 6.2,
+            "encodedBytes": 27579,
+            "transferBytes": 27879
+          },
+          {
+            "name": "/styles/homepage.css",
+            "durationMs": 16.1,
+            "encodedBytes": 26194,
+            "transferBytes": 26494
+          },
+          {
+            "name": "/games/vendor/js-chess-engine.js",
+            "durationMs": 6.8,
+            "encodedBytes": 25104,
+            "transferBytes": 25404
+          },
+          {
+            "name": "/styles/compatibility-mobile.css",
+            "durationMs": 15.8,
+            "encodedBytes": 23086,
+            "transferBytes": 23386
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 19629168,
+        "totalJsHeapBytes": 26173028,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    }
+  ],
+  "evaluation": {
+    "maxDomContentLoadedMs": 48.9,
+    "maxGameMountMs": 154.6,
+    "maxLongTaskMs": 0,
+    "animatedP95FrameMs": 33.3,
+    "checks": {
+      "initialDomContentLoaded": true,
+      "gameMount": true,
+      "animatedFrameP95": true,
+      "longTasks": true
+    }
+  }
+}

@@ -1,0 +1,17 @@
+@media (orientation: landscape) and (max-height: 520px) {
+  .site-header {
+    position: relative;
+  }
+  .arcade-home {
+    padding-top: 1.5rem;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
+  }
+  .hero h2 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+  }
+  .hero-signal {
+    min-height: 8rem;
+  }
+}

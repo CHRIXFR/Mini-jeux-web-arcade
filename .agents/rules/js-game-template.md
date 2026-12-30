@@ -5,7 +5,7 @@ trigger: always_on
 # Template JS — Ajout d'un nouveau jeu
 
 > [!IMPORTANT]
-> Ce document doit être utilisé en complément de [css-game-template.md](file:///c:/Users/chjeu/Documents/Codes/Codex/Mini-jeux-web-arcade/.agents/rules/css-game-template.md) pour garantir une intégration visuelle et structurelle parfaite.
+> Ce document doit être utilisé en complément de [css-game-template.md](css-game-template.md) pour garantir une intégration visuelle et structurelle parfaite.
 
 Guide pour le cycle de vie JavaScript et l'API de modales standardisées.
 

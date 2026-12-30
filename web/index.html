@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Arcade Minimaliste : 16 mini-jeux web courts, accessibles et gratuits." />
+    <meta name="theme-color" content="#06152d" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; form-action 'self';"
+    />
+    <title>Arcade Minimaliste — Jeux Web</title>
+    <link rel="stylesheet" href="./styles/app.css" />
+    <link rel="icon" href="./images/app-icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body class="dark-mode">
+    <header class="site-header">
+      <div class="header-content">
+        <h1 id="main-title">
+          <a class="brand-lockup" href="#/" data-nav-home aria-label="Retour à l'accueil Arcade Minimaliste"
+            ><span class="brand-mark" aria-hidden="true">▦</span
+            ><span class="brand-name"><span>Arcade</span> <strong>Minimaliste</strong></span></a
+          >
+        </h1>
+        <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+          <a href="#/" data-nav-home>Accueil</a><a href="#games-grid-container" data-nav-catalogue>Tous les jeux</a>
+        </nav>
+        <div class="user-stats">
+          <button
+            id="theme-btn"
+            class="theme-toggle"
+            type="button"
+            title="Changer de thème"
+            aria-label="Changer de thème"
+          >
+            🌙</button
+          ><button
+            id="audio-btn"
+            class="theme-toggle"
+            type="button"
+            title="Activer ou désactiver le son"
+            aria-label="Activer ou désactiver le son"
+          >
+            🔇
+          </button>
+        </div>
+        <button
+          id="mobile-menu-btn"
+          class="theme-toggle mobile-menu-btn"
+          type="button"
+          title="Ouvrir le menu"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+    <main id="app-container" aria-live="polite"><p class="app-no-script">Chargement du catalogue…</p></main>
+    <noscript><p class="app-no-script">JavaScript est nécessaire pour jouer à l'arcade.</p></noscript>
+    <script type="module" src="./app/bootstrap.js"></script>
+  </body>
+</html>

@@ -1,40 +1,42 @@
-# Ignore system files
+# Système et éditeurs
 .DS_Store
 Thumbs.db
-
-# Ignore node modules if added later
-node_modules/
-
-# OS generated files
 .Trashes
 ehthumbs.db
 ehthumbs_vista.db
 [Dd]esktop.ini
-
-# IDE files
 .vscode/
 .idea/
-.agents/docs/plans
+.agents/docs/plans/
 
-# Note: .agents/workflows is not ignored as it's meant to be shared with contributors.
+# Dépendances et configuration locale
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
 
-# Playwright
-test-results/
-playwright-report/
-playwright/.cache/
-blob-report/
-
-# Lighthouse
-lighthouse-report.html
-
-# Android signing secrets
-android/signing/
-android/.gradle/
-android/build/
-android/app/build/
-
-# Playwright
+# Sorties de test, audits et publications locales
+/output/
+/dist/
+/test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/.playwright-cli/
+lighthouse-report.html
+/arcade-web-*.tar.gz
+/web/app/precache-manifest.json
+
+# Android — caches, builds et signature locale
+/android/local.properties
+/android/signing/
+/android/.gradle/
+/android/.gradle-user/
+/android/.android-user/
+/android/build/
+/android/app/build/
+*.keystore
+*.jks
+*.p12

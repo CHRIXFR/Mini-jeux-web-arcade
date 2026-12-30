@@ -1,0 +1,118 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+  background: rgba(6, 21, 45, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.header-content {
+  width: min(100% - 2rem, var(--content-width));
+  min-height: 74px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+#main-title {
+  margin: 0;
+}
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+.brand-mark {
+  color: var(--accent);
+  font-size: 1.6rem;
+}
+.brand-name {
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+.brand-name strong {
+  color: var(--accent);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-left: auto;
+}
+.site-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.site-nav a:hover {
+  color: var(--text-primary);
+}
+
+.user-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.theme-toggle {
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  background: var(--card-bg);
+  cursor: pointer;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+#app-container {
+  width: min(100% - 2rem, var(--content-width));
+  margin: 0 auto;
+}
+.game-view {
+  padding: 1.25rem 0 4rem;
+}
+.game-view > .btn-secondary {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 760px) {
+  .header-content {
+    min-height: 62px;
+    gap: 0.75rem;
+  }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 62px;
+    left: 0;
+    right: 0;
+    padding: 0.8rem 1rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  body.mobile-nav-open .site-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+  .user-stats {
+    order: 2;
+  }
+  .brand-name {
+    font-size: 0.94rem;
+  }
+}
