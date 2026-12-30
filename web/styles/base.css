@@ -1,0 +1,32 @@
+#dynamic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+#dynamic-bg.loaded {
+  opacity: 1;
+}
+
+a {
+  color: inherit;
+}
+
+body > .app-no-script {
+  max-width: 48rem;
+  margin: 3rem auto;
+  padding: 2rem;
+}
+
+body.in-game {
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}

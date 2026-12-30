@@ -1,75 +1,24 @@
-// @ts-check
 const { defineConfig, devices } = require('@playwright/test');
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
-
-/**
- * @see https://playwright.dev/docs/test-configuration
- */
 module.exports = defineConfig({
   testDir: './tests',
-  /* Run tests in files in parallel */
-  fullyParallel: true,
-  /* Fail the build on CI if you accidentally left test.only in the source code. */
-  forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  use: {
-    baseURL: 'http://localhost:8080',
-    trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
-  },
-
-  /* Configure projects for major browsers */
-  projects: [
-    {
-      name: 'desktop-chrome-1080p',
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: { width: 1920, height: 1080 },
-      },
-    },
-    {
-      name: 'desktop-chrome-1440p',
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: { width: 2560, height: 1440 },
-      },
-    },
-    {
-      name: 'desktop-chrome-2160p',
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: { width: 3840, height: 2160 },
-      },
-    },
-    {
-      name: 'mobile-samsung-a51-portrait',
-      use: {
-        ...devices['Galaxy A51'],
-        viewport: { width: 412, height: 914 },
-        deviceScaleFactor: 2.625,
-        isMobile: true,
-        hasTouch: true,
-      },
-    },
-  ],
-
-  /* Run your local dev server before starting the tests */
+  outputDir: './output/tests/web',
+  testMatch: ['**/tests/web/**/*.spec.js', '**/tests/games/**/*.spec.js'],
+  timeout: 30000,
+  expect: { timeout: 5000 },
+  use: { baseURL: 'http://localhost:8081', trace: 'retain-on-failure' },
   webServer: {
     command: 'node scripts/playwright-static-server.js',
-    url: 'http://localhost:8080',
+    url: 'http://localhost:8081',
     reuseExistingServer: !process.env.CI,
- },
+    env: { PORT: '8081' },
+  },
+  projects: [
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
+    { name: 'mobile', use: { ...devices['Galaxy S9+'], viewport: { width: 412, height: 914 }, isMobile: true } },
+    {
+      name: 'mobile-landscape',
+      use: { ...devices['Galaxy S9+'], viewport: { width: 914, height: 412 }, isMobile: true },
+    },
+  ],
 });

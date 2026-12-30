@@ -1,0 +1,10 @@
+node_modules
+archive
+output
+web/app/precache-manifest.json
+web/games/data
+web/games/vendor
+scripts/data/sources
+tests/legacy
+playwright-report
+test-results

@@ -1,0 +1,83 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { spawnSync } = require('node:child_process');
+
+const root = path.resolve(__dirname, '../..');
+const webRoot = path.join(root, 'web');
+const registry = JSON.parse(fs.readFileSync(path.join(webRoot, 'app/game-registry.json'), 'utf8'));
+
+test('le registre web contient les 16 jeux et des chemins existants', () => {
+  assert.equal(registry.length, 16);
+  assert.equal(new Set(registry.map((game) => game.id)).size, 16);
+  for (const game of registry) {
+    assert.match(game.id, /^[a-z0-9-]+$/);
+    assert.ok(fs.existsSync(path.join(webRoot, game.module)));
+    assert.ok(fs.existsSync(path.join(webRoot, game.stylesheet)));
+  }
+});
+
+test('chaque module de jeu exporte mount', async () => {
+  for (const game of registry) {
+    const module = await import(pathToFileURL(path.join(webRoot, game.module)).href);
+    assert.equal(typeof module.mount, 'function', game.id);
+  }
+});
+
+test('chaque jeu possède une feuille CSS locale et autonome', () => {
+  for (const game of registry) {
+    assert.equal(path.dirname(game.module), path.dirname(game.stylesheet), game.id);
+    const stylesheet = fs.readFileSync(path.join(webRoot, game.stylesheet), 'utf8');
+    assert.doesNotMatch(stylesheet, /@import|styles[\\/]legacy/, game.id);
+  }
+});
+
+test('le nouveau namespace de stockage est distinct de l’ancien', () => {
+  const storageSource = fs.readFileSync(path.join(webRoot, 'app/storage.js'), 'utf8');
+  assert.match(storageSource, /arcade_v2/);
+  assert.doesNotMatch(storageSource, /arcade_theme_fixed/);
+});
+
+test('le routeur reconnait les routes publiques v2', async () => {
+  const router = await import(pathToFileURL(path.join(webRoot, 'app/router.js')).href);
+  assert.deepEqual(router.parseHash('#/'), { name: 'home' });
+  assert.deepEqual(router.parseHash('#/jeu/paires'), { name: 'game', id: 'paires' });
+  assert.equal(router.parseHash('#/ancienne-route').name, 'invalid');
+});
+
+test('le générateur expose un mode dry-run sans toucher au registre', () => {
+  const result = spawnSync(
+    process.execPath,
+    [
+      path.join(root, 'scripts/create-game.js'),
+      '--id',
+      'demo-game',
+      '--name',
+      'Demo',
+      '--icon',
+      '🎮',
+      '--category',
+      'test',
+      '--difficulty',
+      'normal',
+      '--description',
+      'Demo',
+      '--dry-run',
+    ],
+    { encoding: 'utf8' }
+  );
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /demo-game/);
+  assert.match(result.stdout, /index\.js/);
+  assert.match(result.stdout, /gitkeep/);
+});
+
+test('le générateur produit le contrat complet d’un nouveau jeu', () => {
+  const generatorSource = fs.readFileSync(path.join(root, 'scripts/create-game.js'), 'utf8');
+  assert.match(generatorSource, /mountTemplateGame/);
+  assert.match(generatorSource, /toHaveScreenshot/);
+  assert.match(generatorSource, /Pause \/ reprise/);
+  assert.match(generatorSource, /docs.*games/);
+});

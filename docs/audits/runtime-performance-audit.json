@@ -1,0 +1,960 @@
+{
+  "generatedAt": "2026-09-12T11:29:58.147Z",
+  "baseUrl": "http://127.0.0.1:8080/",
+  "environment": {
+    "browser": "Chromium headless",
+    "viewport": "1920x1080",
+    "externalApiRequests": "blocked for reproducibility",
+    "notes": "Baseline local desktop. Android WebView is outside this audit."
+  },
+  "budgets": {
+    "initialDomContentLoadedMs": 1500,
+    "gameMountMs": 2500,
+    "animatedP95FrameMs": 40,
+    "maxLongTaskMs": 200
+  },
+  "results": [
+    {
+      "gameId": "hangman",
+      "navigation": {
+        "domContentLoadedMs": 205.4,
+        "loadEventMs": 206.3,
+        "firstContentfulPaintMs": 96
+      },
+      "gameMountMs": 44.5,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 6.4,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 10.6,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 10.1,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 6.9,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 6.8,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 6305954,
+        "totalJsHeapBytes": 8749298,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "mots-meles",
+      "navigation": {
+        "domContentLoadedMs": 215.5,
+        "loadEventMs": 216.3,
+        "firstContentfulPaintMs": 84
+      },
+      "gameMountMs": 25.8,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 6.8,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 11.2,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 12.4,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 7.3,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 7,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 7852386,
+        "totalJsHeapBytes": 10960378,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "paires",
+      "navigation": {
+        "domContentLoadedMs": 210.1,
+        "loadEventMs": 211.1,
+        "firstContentfulPaintMs": 120
+      },
+      "gameMountMs": 41.3,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 6.3,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 10.3,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 11.1,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 7.3,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 7.9,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 8955175,
+        "totalJsHeapBytes": 13392687,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "sudoku",
+      "navigation": {
+        "domContentLoadedMs": 208.8,
+        "loadEventMs": 209.7,
+        "firstContentfulPaintMs": 100
+      },
+      "gameMountMs": 54.2,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 7.7,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 11.2,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 11.6,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 8.2,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 6.9,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 10593627,
+        "totalJsHeapBytes": 15077319,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "match-3",
+      "navigation": {
+        "domContentLoadedMs": 225.8,
+        "loadEventMs": 227.4,
+        "firstContentfulPaintMs": 288
+      },
+      "gameMountMs": 65.9,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 17.6,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 9.9,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 12.1,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 8.3,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 7.8,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 11980369,
+        "totalJsHeapBytes": 16766265,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "capitales",
+      "navigation": {
+        "domContentLoadedMs": 239.9,
+        "loadEventMs": 240.8,
+        "firstContentfulPaintMs": 120
+      },
+      "gameMountMs": 24.4,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 7.5,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 11,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 11.8,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 14.4,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 7.7,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 15091006,
+        "totalJsHeapBytes": 18274998,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "scrabble",
+      "navigation": {
+        "domContentLoadedMs": 218,
+        "loadEventMs": 218.9,
+        "firstContentfulPaintMs": 156
+      },
+      "gameMountMs": 64.8,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 7.9,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 10.2,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 11.3,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 7.6,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 6.8,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 18383778,
+        "totalJsHeapBytes": 21622754,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "tetris",
+      "navigation": {
+        "domContentLoadedMs": 256.3,
+        "loadEventMs": 257.9,
+        "firstContentfulPaintMs": 332
+      },
+      "gameMountMs": 47.6,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 9.3,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 11.6,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 13.7,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 8.5,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 7.9,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 17747764,
+        "totalJsHeapBytes": 23452484,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": true,
+      "animation": {
+        "frameCount": 52,
+        "averageMs": 18.59,
+        "p95Ms": 33.4,
+        "droppedFrames": 6
+      }
+    },
+    {
+      "gameId": "objets-caches",
+      "navigation": {
+        "domContentLoadedMs": 218.1,
+        "loadEventMs": 219,
+        "firstContentfulPaintMs": 76
+      },
+      "gameMountMs": 28.3,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 11.9,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 10.7,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 10.7,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 7.9,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 6.9,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 6720284,
+        "totalJsHeapBytes": 20620168,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "blind-test",
+      "navigation": {
+        "domContentLoadedMs": 238.3,
+        "loadEventMs": 239.3,
+        "firstContentfulPaintMs": 148
+      },
+      "gameMountMs": 23.3,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 9.1,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 11.5,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 21.8,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 7.7,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 7.5,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 9868658,
+        "totalJsHeapBytes": 21866294,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "snake",
+      "navigation": {
+        "domContentLoadedMs": 217.5,
+        "loadEventMs": 218.5,
+        "firstContentfulPaintMs": 164
+      },
+      "gameMountMs": 39.4,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 8.2,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 11.6,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 11.8,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 7.9,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 7.3,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 8936297,
+        "totalJsHeapBytes": 21295981,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": true,
+      "animation": {
+        "frameCount": 52,
+        "averageMs": 18.91,
+        "p95Ms": 33.3,
+        "droppedFrames": 4
+      }
+    },
+    {
+      "gameId": "neon-pulse",
+      "navigation": {
+        "domContentLoadedMs": 218.4,
+        "loadEventMs": 219.3,
+        "firstContentfulPaintMs": 80
+      },
+      "gameMountMs": 34.8,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 9.5,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 11.1,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 10.6,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 8.4,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 7.5,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 12337817,
+        "totalJsHeapBytes": 22538137,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": true,
+      "animation": {
+        "frameCount": 53,
+        "averageMs": 19.18,
+        "p95Ms": 33.4,
+        "droppedFrames": 7
+      }
+    },
+    {
+      "gameId": "421",
+      "navigation": {
+        "domContentLoadedMs": 224.4,
+        "loadEventMs": 225.5,
+        "firstContentfulPaintMs": 96
+      },
+      "gameMountMs": 36.3,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 9.5,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 12.7,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 11.3,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 7.6,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 7,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 12289824,
+        "totalJsHeapBytes": 22574224,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "uno",
+      "navigation": {
+        "domContentLoadedMs": 246.2,
+        "loadEventMs": 247.2,
+        "firstContentfulPaintMs": 120
+      },
+      "gameMountMs": 62.5,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 23.4,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 11.5,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 12.5,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 9,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 7.5,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 15511750,
+        "totalJsHeapBytes": 23823170,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "suite-logique",
+      "navigation": {
+        "domContentLoadedMs": 252.3,
+        "loadEventMs": 253.4,
+        "firstContentfulPaintMs": 168
+      },
+      "gameMountMs": 38.7,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 10.2,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 11.9,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 12.1,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 8.9,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 7.5,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 18690888,
+        "totalJsHeapBytes": 25069456,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    },
+    {
+      "gameId": "echecs",
+      "navigation": {
+        "domContentLoadedMs": 253.6,
+        "loadEventMs": 254.6,
+        "firstContentfulPaintMs": 128
+      },
+      "gameMountMs": 48.1,
+      "resources": {
+        "localCount": 42,
+        "localEncodedBytes": 2517804,
+        "localTransferBytes": 2530404,
+        "largest": [
+          {
+            "name": "/images/Vid%C3%A9o_de_personnage_saluant_en_boucle.mp4",
+            "durationMs": 8.8,
+            "encodedBytes": 1048619,
+            "transferBytes": 1048919
+          },
+          {
+            "name": "/images/personnage_saluant.jpeg",
+            "durationMs": 10.9,
+            "encodedBytes": 558884,
+            "transferBytes": 559184
+          },
+          {
+            "name": "/style.css",
+            "durationMs": 13,
+            "encodedBytes": 114790,
+            "transferBytes": 115090
+          },
+          {
+            "name": "/games/scrabble.js",
+            "durationMs": 8.8,
+            "encodedBytes": 58417,
+            "transferBytes": 58717
+          },
+          {
+            "name": "/games/uno.js",
+            "durationMs": 8.3,
+            "encodedBytes": 47842,
+            "transferBytes": 48142
+          }
+        ]
+      },
+      "memory": {
+        "usedJsHeapBytes": 22135056,
+        "totalJsHeapBytes": 27463348,
+        "heapLimitBytes": 4294967296
+      },
+      "longTasks": [],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "animated": false
+    }
+  ],
+  "evaluation": {
+    "maxDomContentLoadedMs": 256.3,
+    "maxGameMountMs": 65.9,
+    "maxLongTaskMs": 0,
+    "animatedP95FrameMs": 33.4,
+    "checks": {
+      "initialDomContentLoaded": true,
+      "gameMount": true,
+      "animatedFrameP95": true,
+      "longTasks": true
+    }
+  }
+}

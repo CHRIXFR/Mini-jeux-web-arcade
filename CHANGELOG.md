@@ -1,0 +1,36 @@
+# Changelog
+
+Les changements notables du projet sont consignés ici. Les messages de commits `News:` restent affichés dans l’interface quand l’API GitHub est disponible, mais ce fichier constitue la référence versionnée.
+
+## [Unreleased] — base web v2
+
+### Ajouté
+
+- Nouveau langage visuel rétro-futuriste « Signal Arcade » sur l’accueil et le shell commun des jeux.
+- Hero d’accueil, jeu à la une, catalogue numéroté et navigation mobile.
+- Feuilles de style dédiées pour les 16 jeux et composants communs.
+- Audit portrait automatisable et audit runtime local documenté.
+- Couverture Playwright étendue aux parcours fonctionnels, responsive, accessibilité, offline et snapshots des jeux.
+- Nouvelle cible `web/` avec registre de 16 jeux, routes hash et chargement différé.
+- Générateur `npm run create:game` avec squelette de module, CSS, documentation et test.
+- Contrats Node, lint ESLint, format Prettier et workflows GitHub Actions CI/release web.
+
+### Amélioré
+
+- Topbar, boutons, modales, focus clavier, annonces d’état et réduction des animations harmonisés.
+- Les 16 jeux ont été audités et adaptés sans recodage moteur par défaut.
+- Suite Logique : distracteurs de formes rendus perceptiblement distincts.
+- Match-3 : formations L/T et fusion progressive des bonus prises en charge.
+- Remise en haut du viewport lors du lancement d’un jeu depuis le catalogue.
+
+### Organisation du dépôt
+
+- Site publié et ressources communes réunis dans `web/`. Le serveur historique utilise la même copie des données et des images.
+- Ancien site isolé dans `archive/pre-refonte-2026/site/` et tests de régression dans `tests/legacy/`.
+- Rapports de référence dans `docs/audits/` et nouvelles mesures locales dans `output/`.
+- Cache hors ligne allégé par le retrait des médias propres à l’ancien site.
+
+### Compatibilité
+
+- La nouvelle base utilise `arcade_v2_*` sans migration des anciennes clés.
+- L’APK Android est exclu du release web v2 et fera l’objet d’un jalon séparé.

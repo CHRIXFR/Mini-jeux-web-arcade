@@ -1,0 +1,78 @@
+:root {
+  color-scheme: dark;
+  --bg-color: #06152d;
+  --surface: #0b1f3d;
+  --card-bg: rgba(16, 45, 82, 0.88);
+  --card-bg-alt: #102b50;
+  --text-primary: #f5f7ff;
+  --text-secondary: #aab9d6;
+  --border: rgba(87, 211, 255, 0.26);
+  --accent: #6ee7ff;
+  --accent-strong: #8b7dff;
+  --success: #52d6a0;
+  --danger: #ff647c;
+  --warning: #ffd166;
+  --radius: 18px;
+  --control-height: 42px;
+  --content-width: 1440px;
+  --shadow-soft: 0 18px 60px rgba(0, 0, 0, 0.24);
+}
+
+body.light-mode {
+  color-scheme: light;
+  --bg-color: #eef4ff;
+  --surface: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-bg-alt: #e2ecff;
+  --text-primary: #10203d;
+  --text-secondary: #536686;
+  --border: rgba(29, 105, 153, 0.24);
+  --accent: #087ea4;
+  --accent-strong: #5452c7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--warning);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -4,7 +4,16 @@ Une collection de mini-jeux classiques, élégants et entièrement gratuits — 
 
 **[▶ Jouer maintenant](https://chrixfr.github.io/Mini-jeux-web-arcade/)**
 
----
+## Démarrer en local
+
+Utilisez Node.js 24 et npm depuis la racine du dépôt.
+
+```sh
+npm ci
+npm start
+```
+
+Ouvrez [l’arcade locale](http://localhost:8081/). Au démarrage, le serveur génère le manifeste du cache hors ligne et sert uniquement `web/`. L’[écran d’installation](http://localhost:8081/install.html) explique comment ajouter l’application à l’écran d’accueil.
 
 ## Jeux disponibles
 
@@ -17,70 +26,67 @@ Une collection de mini-jeux classiques, élégants et entièrement gratuits — 
 | 💎 **Match-3** | Puzzle | Alignez des gemmes et déclenchez des combos spéciaux |
 | 🌍 **Capitales** | Culture G | Drapeaux, pays et capitales avec localisation sur carte après réponse |
 | 🔡 **Scrabble** | Expert | Affrontez une IA avec l'historique de vos 10 dernières parties |
-| 🧱 **Tetris** | Arcade | L'indémodable avec une esthétique moderne et fluide |
+| 🧱 **Tetris** | Arcade | Une console de chute moderne, lisible et fluide |
 | 🕵️‍♂️ **Objets Cachés** | Observation | Retrouvez les objets perdus dans des décors générés par IA |
 | 🎷 **Blind Test** | Musical | Devinez les musiques cultes jouées au synthétiseur 8-bits |
-| 🐍 **Snake** | Arcade | Surélevez le défi avec des paliers de vitesse et des murs aléatoires |
-| ☄️ **Neon Pulse** | Casse-briques | Détruisez les briques dans cette variante néon avec 10 niveaux et bonus |
+| 🐍 **Snake** | Arcade | Suivez une trajectoire néon avec des paliers de vitesse et des murs aléatoires |
+| ☄️ **Neon Pulse** | Casse-briques | Lisez les rebonds dans une console néon de 10 niveaux avec bonus |
 | 🎲 **421** | Dés / Arcade | Jouez en solo (score attack) ou en duel local 2 joueurs avec tie-break |
 | 🃏 **UNO** | Cartes / Stratégie | Jouez en local 2/3/4 joueurs ou en solo contre une IA |
 | 🧠 **Suite Logique** | Réflexion | Complétez des suites en mode forme, chiffre ou mixte sur 10 questions |
 | ♟️ **Échecs** | Stratégie | Affrontez un joueur local ou une IA à 3 niveaux sur un échiquier interactif |
 
-## Fonctionnalités Clés
+## Organisation
 
-- **Tableau des Records Locaux** : Battez vos propres records (scores ou temps) sauvegardés directement dans votre navigateur (mode solo).
-- **Thèmes Étendus & Mode Dynamique** : 10 thèmes (Sombre, Clair, Néon, Océan, Volcanic, Forest, Sunset, Mono, Retro, Aurora) avec mode global `Fixe` / `Aléatoire`.
-- **Guide Interactif (Driver.js)** : Un tour d'onboarding accompagne les nouveaux joueurs pour découvrir l'interface.
-- **Changelog Dynamique** : Les nouveautés sont récupérées en temps réel via l'API GitHub pour vous tenir au courant.
-- **Audio Immersif** : Synthétiseur intégré (Web Audio API) et playlists thématiques.
-- **Optimisé Mobile** : Interface adaptive avec header masqué en jeu, bouton retour compact et viewport maximisé.
-- **Capitales V2 (Carte + drapeaux locaux)** : Affichage d'une carte du monde SVG après validation avec surlignage du pays, libellé capitale/pays et drapeaux SVG embarqués.
-- **Capitales mobile optimisé** : Après une réponse, les mauvaises options sont masquées sur petit écran pour laisser plus de place à la carte.
-- **Topbar standardisée en jeu** : Tous les jeux partagent une barre commune (`icône + titre + difficulté + score/stat` selon le jeu).
-- **UI globale optimisée (Phase 33)** : Hero d'accueil clarifié, cartes de jeux harmonisées, shell in-game stabilisé et responsive renforcé.
-- **Extension visuelle globale (Phase 34)** : Rotation aléatoire du thème au retour accueil + fonds 100% CSS gradients (sans dépendance externe).
-- **Mode Duel Local (421)** : Jouez à deux sur le même PC/mobile en pass-and-play, avec alternance par ronde et tie-break décisif.
-- **UNO Multi + Solo IA + Variantes** : Règles strictes par défaut et menu pré-partie activable (`stacking`, `pioche puis passe`, `7-0`, `jump-in`, `contestation +4`, points perdants).
-- **Suite Logique (Forme/Chiffre/Mixte)** : Session courte en 10 questions, difficulté progressive, indice optionnel et score local.
-- **Échecs (Local + IA)** : Mode 2 joueurs local pass-and-play, IA à 3 niveaux, historique des coups et fin de partie standardisée.
-- **Respect de la Vie Privée** : Analytique légère (GoatCounter) sans cookies et stockage local uniquement.
+| Dossier | Contenu |
+| --- | --- |
+| [web/](web/) | Site publié sur GitHub Pages, pages HTML, manifeste PWA et service worker |
+| [web/app/](web/app/) | [Catalogue des jeux](web/app/game-registry.json), navigation, stockage et services |
+| [web/games/](web/games/) | Un dossier par jeu avec `index.js` et `style.css`, données communes et moteur d’échecs |
+| [web/shared/](web/shared/) et [web/styles/](web/styles/) | Composants communs, cycle de vie, thèmes et styles |
+| [web/images/](web/images/) | Icône, drapeaux et scènes d’Objets Cachés |
+| [scripts/](scripts/) | Serveur, préparation de la PWA, validation, audits et [outils de données](scripts/data/) |
+| [tests/](tests/) | Contrats Node, parcours web et suite historique sous `legacy/` |
+| [docs/](docs/) | Spécifications, architecture, guides et rapports d’audit |
+| [android/](android/) | Sources de l’application Android et instructions de compilation |
+| [archive/pre-refonte-2026/](archive/pre-refonte-2026/) | Ancien site, APK familial et outils de migration |
 
-## Stack technique
+Les rapports, journaux et captures générés restent dans `output/` en local. Les images de référence des assertions Playwright restent versionnées.
 
-- **Vanilla JavaScript** (ES6+) — zéro dépendance, architecture modulaire par fichier.
-- **Modern CSS** — Design System robuste, Glassmorphism, thèmes adaptatifs et `mobile.css` dédié au responsive.
-- **Driver.js** — Moteur de visite guidée pour l'accueil.
-- **Gradients CSS** — Fonds dynamiques locaux pour un rendu stable offline.
-- **Carte SVG locale (simple-world-map)** — Fond cartographique embarqué (`world-map.min.svg`) sans dépendance cartographique externe.
-- **Drapeaux SVG locaux** — Sous-ensemble `flag-icons` vendorizé via `npm run sync:flags`, sans appel FlagCDN au runtime.
-- **Dictionnaire ODS** — Intégré au format JSON pour le Scrabble, le Pendu et les Mots Mêlés.
-- **Dataset pays/capitales enrichi** — Génération via script Node.js avec `latlng` validé pour le mode Capitales.
-- **Web Audio API** — Synthèse sonore et gestion audio haute performance.
-- **js-chess-engine (MIT)** — Moteur d'échecs permissif (règles + IA) utilisé pour le mode Échecs.
-- **Playwright** — Tests automatisés (non-régression visuelle et fonctionnelle).
-- **Tests dédiés Capitales V2** — Vérification du rendu carte après réponse et de la réinitialisation à la question suivante.
-- **Tests dédiés 421** — Scénarios solo, duel local et tie-break validés en E2E.
-- **Tests dédiés UNO** — Couverture des modes multi local, passation, carte action, tour IA et variantes activables.
-- **Tests dédiés Suite Logique** — Couverture des 3 modes, alternance mixte, scoring, fin anticipée et persistance record.
-- **Suites multi-résolutions** — Validation desktop 1080p/1440p/2160p + mobile Samsung A51 (412x914).
+## Développement
 
-## Lancer en local
+La v2 utilise des modules JavaScript natifs. Le catalogue est accessible sur `#/` et chaque jeu sur `#/jeu/<id>`. Le navigateur charge son module et son style à l’ouverture. Les scores et préférences de la v2 utilisent le préfixe `arcade_v2_`. Les anciennes sauvegardes restent intactes.
 
-```bash
-git clone https://github.com/CHRIXFR/Mini-jeux-web-arcade.git
-cd Mini-jeux-web-arcade
-# Un serveur local est nécessaire pour le chargement des dictionnaires et fichiers JSON
-npx serve .
+Pour préparer un jeu, consultez le [contrat des modules](docs/ARCHITECTURE-WEB.md) et le [guide de contribution](docs/GAME-REFONTE-GUIDE.md). Pour prévisualiser les fichiers du générateur, exécutez la commande suivante.
+
+```sh
+npm run create:game -- --id mon-jeu --name "Mon Jeu" --icon "🎮" --category arcade --difficulty Normal --description "Une courte description." --dry-run
 ```
 
-## Assets offline et installation Android familiale
+### Contrôles de la v2
 
-- `npm run sync:flags` copie le sous-ensemble de drapeaux `flag-icons` utilisé par Capitales dans `images/flags/4x3` et met à jour `images/flags/flags-manifest.json`.
-- `install.html` sert de page QR pour télécharger l'APK familial versionné dans `dist/android/arcade-minimaliste.apk`, sans passer par Google Play.
-- `images/install-qr.png` pointe vers `https://chrixfr.github.io/Mini-jeux-web-arcade/install.html` pour tester l'installation depuis un autre mobile.
-- `service-worker.js` prépare le cache du cœur jouable et des drapeaux locaux après une première ouverture connectée.
+```sh
+npx playwright install chromium
+npm run format:check
+npm run lint
+npm run build:web
+npm run validate:web
+npm run test:contracts
+npm run test:web -- --workers=1
+```
+
+Avec `npm start` actif, lancez `npm run audit:mobile-portrait` et `npm run audit:runtime` dans un second terminal. Les résultats se trouvent dans `output/audits/`. Les [mesures portrait](docs/audits/mobile-portrait-audit-web.md) et [mesures de performance](docs/audits/runtime-performance-audit-web.md) de référence sont conservées dans la documentation.
+
+### Version historique
+
+`npm run start:legacy` sert [l’ancien site](http://localhost:8080/). La commande `npm run test:e2e -- --workers=1` démarre son serveur automatiquement et inclut les tests de résolution. Les captures de référence de cette suite ont été produites sous Windows.
+
+## Publication
+
+Le [workflow de contrôle](.github/workflows/ci.yml) s’exécute sur les branches et les demandes de fusion. Le [workflow de publication](.github/workflows/release.yml) déploie `web/` sur GitHub Pages après déclenchement manuel ou envoi d’un tag `v*` correspondant à la version du projet. L’APK reste séparé de cette publication.
+
+Consultez la [procédure de livraison](docs/RELEASE-REFONTE.md), le [journal des changements](CHANGELOG.md), les [spécifications](docs/PRD.md) et la [feuille de route](docs/ROADMAP-REFONTE.md).
 
 ## Licence
 
-Projet open-source — libre d'utilisation, de modification et de contribution. ✨
+ISC.

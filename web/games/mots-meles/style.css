@@ -1,0 +1,388 @@
+/* Direction B — refonte ciblée du jeu Mots Mêlés */
+
+body.in-game.game-mots-meles .ws-game-container {
+  width: min(100%, 1180px);
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 285px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+body.in-game.game-mots-meles #ws-topbar {
+  grid-column: 1 / -1;
+}
+
+body.in-game.game-mots-meles .ws-playfield {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid rgba(125, 249, 255, 0.14);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(11, 34, 70, 0.96), rgba(6, 20, 42, 0.98)),
+    repeating-linear-gradient(90deg, transparent 0, transparent 31px, rgba(125, 249, 255, 0.025) 32px);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+body.in-game.game-mots-meles .ws-board-heading {
+  max-width: 620px;
+}
+
+body.in-game.game-mots-meles .ws-kicker {
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+body.in-game.game-mots-meles .ws-board-heading h2 {
+  margin: 0.45rem 0 0.35rem;
+  color: var(--text-primary);
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+body.in-game.game-mots-meles .ws-board-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+body.in-game.game-mots-meles .ws-progress-block {
+  margin-top: 1.2rem;
+}
+
+body.in-game.game-mots-meles .ws-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body.in-game.game-mots-meles .ws-progress {
+  width: 100%;
+  height: 4px;
+  margin-top: 0.55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(125, 249, 255, 0.12);
+}
+
+body.in-game.game-mots-meles #ws-progress-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), #ffc857);
+  box-shadow: 0 0 12px rgba(125, 249, 255, 0.45);
+  transition: width 0.22s ease;
+}
+
+body.in-game.game-mots-meles .ws-grid {
+  display: grid;
+  width: min(100%, 760px);
+  max-width: 760px;
+  aspect-ratio: 1;
+  margin: 1.25rem auto 0;
+  padding: 0.55rem;
+  gap: 0.3rem;
+  border: 1px solid rgba(125, 249, 255, 0.24);
+  border-radius: 13px;
+  background: rgba(4, 14, 31, 0.74);
+  box-shadow:
+    inset 0 0 0 1px rgba(125, 249, 255, 0.04),
+    0 16px 30px rgba(0, 0, 0, 0.18);
+  touch-action: none;
+}
+
+body.in-game.game-mots-meles .ws-cell {
+  appearance: none;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid rgba(125, 249, 255, 0.12);
+  border-radius: 5px;
+  background: rgba(18, 51, 93, 0.62);
+  color: var(--text-primary);
+  cursor: crosshair;
+  font: inherit;
+  font-size: clamp(0.7rem, 2.1vw, 1.1rem);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease,
+    transform 0.14s ease;
+}
+
+body.in-game.game-mots-meles .ws-cell:hover {
+  border-color: rgba(125, 249, 255, 0.5);
+  background: rgba(36, 201, 223, 0.18);
+}
+
+body.in-game.game-mots-meles .ws-cell:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 3px solid var(--bg-primary);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px var(--accent);
+}
+
+body.in-game.game-mots-meles .ws-cell.selected {
+  border-color: var(--accent);
+  background: rgba(36, 201, 223, 0.65);
+  color: #f5feff;
+  transform: scale(1.04);
+}
+
+body.in-game.game-mots-meles .ws-cell.permanently-found {
+  border-color: rgba(255, 200, 87, 0.68);
+  background: rgba(231, 125, 47, 0.56);
+  color: #fff7e5;
+  text-shadow: 0 0 8px rgba(255, 200, 87, 0.4);
+}
+
+body.in-game.game-mots-meles .ws-side-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100%;
+  gap: 1rem;
+}
+
+body.in-game.game-mots-meles .ws-words-container {
+  min-width: 0;
+  padding: 1.25rem;
+  border-left: 1px solid rgba(125, 249, 255, 0.16);
+  border-radius: 0;
+  background: transparent;
+}
+
+body.in-game.game-mots-meles .ws-words-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(125, 249, 255, 0.14);
+}
+
+body.in-game.game-mots-meles .ws-words-hint {
+  color: var(--text-secondary);
+  font-size: 0.67rem;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+body.in-game.game-mots-meles .ws-word-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.7rem;
+  margin-top: 1rem;
+}
+
+body.in-game.game-mots-meles .ws-word {
+  min-width: 0;
+  padding: 0.5rem 0.1rem;
+  border: 0;
+  border-bottom: 1px solid rgba(125, 249, 255, 0.18);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.16s ease,
+    opacity 0.16s ease,
+    border-color 0.16s ease;
+}
+
+body.in-game.game-mots-meles .ws-word.found {
+  border-color: rgba(255, 200, 87, 0.48);
+  color: #ffc857;
+  opacity: 1;
+  text-decoration: line-through;
+}
+
+body.in-game.game-mots-meles .ws-status {
+  margin-top: 1.2rem;
+  padding: 0.75rem 0.8rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(4, 14, 31, 0.52);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+body.in-game.game-mots-meles .ws-header {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+body.in-game.game-mots-meles .ws-controls {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+body.in-game.game-mots-meles .ws-controls .btn-secondary {
+  min-height: 44px;
+}
+
+@media (max-width: 900px) {
+  body.in-game.game-mots-meles .ws-game-container {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 1rem;
+  }
+
+  body.in-game.game-mots-meles .ws-playfield {
+    padding: 1rem;
+  }
+
+  body.in-game.game-mots-meles .ws-words-container {
+    padding: 1rem 0 1rem 1rem;
+  }
+}
+
+@media (max-width: 950px) and (orientation: landscape) {
+  body.in-game.game-mots-meles .ws-game-container {
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 28vw);
+    gap: 0.8rem;
+  }
+
+  body.in-game.game-mots-meles .ws-playfield {
+    padding: 0.75rem;
+  }
+
+  body.in-game.game-mots-meles .ws-board-heading h2 {
+    margin-top: 0.25rem;
+    font-size: 1.25rem;
+  }
+
+  body.in-game.game-mots-meles .ws-board-heading p {
+    font-size: 0.72rem;
+  }
+
+  body.in-game.game-mots-meles .ws-progress-block {
+    margin-top: 0.65rem;
+  }
+
+  body.in-game.game-mots-meles .ws-grid {
+    width: min(100%, 72vh);
+    margin-top: 0.65rem;
+    padding: 0.35rem;
+    gap: 0.2rem;
+  }
+
+  body.in-game.game-mots-meles .ws-cell {
+    border-radius: 3px;
+    font-size: 0.68rem;
+  }
+
+  body.in-game.game-mots-meles .ws-words-container {
+    padding: 0.7rem 0 0.7rem 0.75rem;
+  }
+
+  body.in-game.game-mots-meles .ws-word-list {
+    gap: 0.25rem 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  body.in-game.game-mots-meles .ws-word {
+    padding: 0.35rem 0.05rem;
+    font-size: 0.65rem;
+  }
+
+  body.in-game.game-mots-meles .ws-status {
+    margin-top: 0.7rem;
+    padding: 0.5rem;
+    font-size: 0.68rem;
+  }
+
+  body.in-game.game-mots-meles .ws-controls .btn-secondary {
+    min-height: 34px;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 700px) {
+  body.in-game.game-mots-meles .ws-game-container {
+    display: block;
+    width: 100%;
+  }
+
+  body.in-game.game-mots-meles .ws-playfield {
+    padding: 0.85rem;
+    border-radius: 14px;
+  }
+
+  body.in-game.game-mots-meles .ws-board-heading h2 {
+    font-size: 1.4rem;
+  }
+
+  body.in-game.game-mots-meles .ws-board-heading p {
+    font-size: 0.78rem;
+  }
+
+  body.in-game.game-mots-meles .ws-grid {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.35rem;
+    gap: 0.22rem;
+  }
+
+  body.in-game.game-mots-meles .ws-cell {
+    border-radius: 4px;
+    font-size: clamp(0.57rem, 2.55vw, 0.82rem);
+  }
+
+  body.in-game.game-mots-meles .ws-side-panel {
+    margin-top: 1rem;
+    border-top: 1px solid rgba(125, 249, 255, 0.16);
+  }
+
+  body.in-game.game-mots-meles .ws-words-container {
+    padding: 0.9rem 0;
+    border-left: 0;
+  }
+
+  body.in-game.game-mots-meles .ws-word-list {
+    max-height: 150px;
+    overflow: auto;
+  }
+
+  body.in-game.game-mots-meles .ws-header,
+  body.in-game.game-mots-meles .ws-controls {
+    justify-content: stretch;
+  }
+
+  body.in-game.game-mots-meles .ws-controls .btn-secondary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.in-game.game-mots-meles #ws-progress-bar,
+  body.in-game.game-mots-meles .ws-cell,
+  body.in-game.game-mots-meles .ws-word {
+    transition: none;
+  }
+}

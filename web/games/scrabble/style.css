@@ -1,0 +1,724 @@
+/* ========================================================================
+   SCRABBLE — WORD / BOARD PROTOCOL
+   La grille reste le terrain principal ; le chevalet devient la rampe de
+   décision et le guide latéral garde les règles visibles sans interrompre
+   la partie.
+   ======================================================================== */
+
+.scr-game-container {
+  --scr-ink: #f6f8ff;
+  --scr-muted: #91a4c7;
+  --scr-line: rgba(109, 185, 226, 0.22);
+  --scr-panel: rgba(8, 26, 54, 0.78);
+  --scr-panel-strong: rgba(12, 37, 73, 0.92);
+  --scr-cyan: #61d9ed;
+  --scr-cyan-soft: rgba(97, 217, 237, 0.15);
+  --scr-amber: #ffd36b;
+  --scr-red: #ff7894;
+  --scr-blue: #66a8ff;
+  width: min(100%, 1420px);
+  max-width: none;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 310px);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  color: var(--scr-ink);
+}
+
+.scr-main,
+.scr-game {
+  min-width: 0;
+}
+
+.scr-game {
+  display: grid;
+  gap: 0.85rem;
+}
+
+body.in-game .scr-game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex-direction: initial;
+  align-items: stretch;
+}
+
+body.in-game .scr-game > .scr-session-header,
+body.in-game .scr-game > .scr-header,
+body.in-game .scr-game > .scr-telemetry,
+body.in-game .scr-game > .scr-board-panel,
+body.in-game .scr-game > .scr-rack-panel,
+body.in-game .scr-game > .scr-action-panel {
+  grid-column: 1;
+  grid-row: auto;
+  width: auto;
+  max-width: none;
+}
+
+body.in-game .scr-session-header {
+  position: static;
+  top: auto;
+  z-index: auto;
+  padding: clamp(0.5rem, 1vw, 1rem) 0 0.35rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.scr-game-container .game-topbar {
+  margin: 0 0 0.2rem;
+  border-color: var(--scr-line);
+  background: rgba(7, 20, 43, 0.74);
+}
+
+.scr-session-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.5rem, 1vw, 1rem) 0 0.35rem;
+}
+
+.scr-eyebrow,
+.scr-section-index {
+  display: block;
+  color: var(--scr-cyan);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.scr-session-header h1,
+.scr-help h2 {
+  margin: 0.3rem 0 0;
+  color: var(--scr-ink);
+  font-size: clamp(1.55rem, 3vw, 2.55rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.scr-session-header p {
+  margin: 0.55rem 0 0;
+  color: var(--scr-muted);
+  font-size: 0.88rem;
+}
+
+.scr-session-tag,
+.scr-panel-meta {
+  flex: 0 0 auto;
+  border: 1px solid var(--scr-line);
+  border-radius: 999px;
+  background: var(--scr-cyan-soft);
+  color: var(--scr-cyan);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scr-session-tag {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 8.2rem;
+  padding: 0.6rem 0.75rem;
+  text-align: right;
+}
+
+.scr-session-tag strong {
+  color: var(--scr-ink);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.scr-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--scr-line);
+  border-radius: 0.9rem;
+  background: linear-gradient(120deg, rgba(15, 42, 80, 0.86), rgba(7, 24, 51, 0.92));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+}
+
+.scr-score-box {
+  display: grid;
+  justify-items: start;
+  gap: 0.05rem;
+}
+
+.scr-score-box.scr-score-ai {
+  justify-items: end;
+}
+
+.scr-score-label {
+  color: var(--scr-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.scr-score-value {
+  color: var(--scr-amber);
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.scr-score-caption {
+  color: var(--scr-muted);
+  font-size: 0.65rem;
+}
+
+.scr-turn-info {
+  display: grid;
+  justify-items: center;
+  gap: 0.28rem;
+  color: var(--scr-cyan);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.scr-bag-info {
+  color: var(--scr-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+#scr-bag-count {
+  color: var(--scr-amber);
+  font-weight: 700;
+}
+
+.scr-telemetry {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.scr-telemetry-item {
+  display: grid;
+  gap: 0.13rem;
+  min-width: 0;
+  padding: 0.68rem 0.72rem;
+  border: 1px solid rgba(109, 185, 226, 0.15);
+  border-radius: 0.72rem;
+  background: rgba(6, 20, 44, 0.56);
+}
+
+.scr-telemetry-label {
+  color: var(--scr-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.scr-telemetry-item strong {
+  color: var(--scr-ink);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.scr-telemetry-item > span:last-child {
+  overflow: hidden;
+  color: var(--scr-muted);
+  font-size: 0.63rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scr-board-panel,
+.scr-rack-panel,
+.scr-action-panel,
+.scr-help {
+  border: 1px solid var(--scr-line);
+  border-radius: 1rem;
+  background: var(--scr-panel);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.13);
+}
+
+.scr-board-panel {
+  padding: clamp(0.8rem, 1.8vw, 1.35rem);
+}
+
+.scr-panel-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.scr-panel-heading h2 {
+  margin: 0.24rem 0 0;
+  color: var(--scr-ink);
+  font-size: 1.04rem;
+  letter-spacing: -0.02em;
+}
+
+.scr-panel-meta {
+  padding: 0.3rem 0.55rem;
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
+.scr-board {
+  width: min(100%, 710px);
+  width: min(100%, 710px) !important;
+  aspect-ratio: 1;
+  height: auto !important;
+  margin: 0 auto;
+  padding: 0.4rem;
+  gap: 3px;
+  border: 1px solid rgba(97, 217, 237, 0.3);
+  border-radius: 0.85rem;
+  background: #07172f;
+  box-shadow:
+    0 0 0 5px rgba(97, 217, 237, 0.04),
+    0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.scr-cell {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid rgba(122, 180, 224, 0.17);
+  border-radius: 0.24rem;
+  background: rgba(20, 49, 87, 0.88);
+  color: rgba(219, 233, 255, 0.8);
+  font-size: clamp(0.36rem, 1.2vw, 0.6rem);
+  line-height: 1;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.scr-cell:hover,
+.scr-cell:focus-visible {
+  z-index: 2;
+  border-color: var(--scr-cyan);
+  background: rgba(33, 75, 120, 0.96);
+  box-shadow: 0 0 0 2px rgba(97, 217, 237, 0.22);
+  filter: none;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.scr-cell.mt,
+.scr-cell.md,
+.scr-cell.lt,
+.scr-cell.ld,
+.scr-cell.star {
+  font-weight: 700;
+}
+
+.scr-cell.mt {
+  background: linear-gradient(145deg, #b73d61, #7f274b);
+}
+.scr-cell.md {
+  background: linear-gradient(145deg, #964b6d, #63314f);
+}
+.scr-cell.lt {
+  background: linear-gradient(145deg, #216e9b, #174c79);
+}
+.scr-cell.ld {
+  background: linear-gradient(145deg, #286b88, #1a4b6c);
+}
+.scr-cell.star {
+  background: linear-gradient(145deg, #b47a32, #765024);
+  color: #ffe6a0;
+}
+
+.scr-cell:has(.scr-tile) {
+  border-color: rgba(255, 211, 107, 0.3);
+  background: #122e4f;
+}
+
+.scr-tile {
+  width: 88%;
+  height: 88%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0.24rem;
+  background: linear-gradient(145deg, #fff3c6, #e9c875);
+  color: #15243a;
+  font-size: clamp(0.62rem, 2vw, 1.04rem);
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+}
+
+.scr-tile-val {
+  right: 2px;
+  bottom: 2px;
+  color: rgba(21, 36, 58, 0.78);
+  font-size: clamp(0.3rem, 0.8vw, 0.52rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.scr-tile-ai {
+  background: linear-gradient(145deg, #b9d9ff, #6aa5e7);
+}
+
+.scr-tile-hint {
+  border-color: var(--scr-cyan);
+  background: linear-gradient(145deg, #d1fff9, #6ed9cd);
+  box-shadow: 0 0 12px rgba(97, 217, 237, 0.55);
+}
+
+.scr-board-note,
+.scr-rack-instruction {
+  margin: 0.72rem 0 0;
+  color: var(--scr-muted);
+  font-size: 0.72rem;
+}
+
+.scr-board-note span {
+  color: var(--scr-cyan);
+  font-weight: 700;
+}
+
+.scr-rack-panel {
+  padding: 0.95rem clamp(0.8rem, 1.8vw, 1.3rem) 1rem;
+  background: rgba(13, 36, 69, 0.84);
+}
+
+.scr-rack-panel .scr-panel-heading {
+  margin-bottom: 0.15rem;
+}
+
+.scr-rack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.35rem, 1vw, 0.6rem);
+  min-height: 62px;
+  margin-top: 0.75rem;
+  padding: 0.42rem;
+  border: 1px dashed rgba(255, 211, 107, 0.32);
+  border-radius: 0.8rem;
+  background: rgba(5, 18, 39, 0.6);
+}
+
+.scr-rack .scr-tile {
+  flex: 0 0 clamp(2.65rem, 6vw, 3.5rem);
+  width: clamp(2.65rem, 6vw, 3.5rem);
+  height: clamp(2.65rem, 6vw, 3.5rem);
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    filter 160ms ease;
+}
+
+.scr-rack .scr-tile:hover,
+.scr-rack .scr-tile:focus-visible {
+  outline: none;
+  filter: brightness(1.04);
+  transform: translateY(-3px);
+}
+
+.scr-rack .scr-tile:focus-visible {
+  box-shadow:
+    0 0 0 3px rgba(97, 217, 237, 0.52),
+    0 6px 14px rgba(0, 0, 0, 0.24);
+}
+
+.scr-rack .scr-tile.selected {
+  border-color: var(--scr-cyan);
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(97, 217, 237, 0.28),
+    0 10px 18px rgba(0, 0, 0, 0.25);
+  transform: translateY(-7px) rotate(-2deg);
+}
+
+.scr-action-panel {
+  padding: 0.82rem;
+  background: rgba(5, 20, 43, 0.72);
+}
+
+.scr-controls {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.scr-controls button {
+  min-height: 2.45rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.76rem;
+}
+
+.scr-controls #scr-btn-play {
+  min-width: 7.2rem;
+}
+
+.scr-status {
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-left: 2px solid var(--scr-cyan);
+  background: rgba(97, 217, 237, 0.07);
+  color: var(--scr-muted);
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+.scr-help {
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  background: linear-gradient(160deg, rgba(13, 37, 73, 0.95), rgba(6, 20, 43, 0.88));
+}
+
+.scr-help h2 {
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+}
+
+.scr-help-intro {
+  margin: 0.75rem 0 1rem;
+  color: var(--scr-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.scr-bonus-list {
+  display: grid;
+  gap: 0.42rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scr-bonus-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+  padding: 0.48rem;
+  border: 1px solid rgba(109, 185, 226, 0.13);
+  border-radius: 0.65rem;
+  background: rgba(3, 15, 34, 0.36);
+}
+
+.scr-bonus-chip {
+  display: grid;
+  flex: 0 0 2.05rem;
+  place-items: center;
+  width: 2.05rem;
+  height: 2.05rem;
+  border-radius: 0.42rem;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+}
+
+.scr-bonus-letter-double {
+  background: #286b88;
+}
+.scr-bonus-letter-triple {
+  background: #216e9b;
+}
+.scr-bonus-word-double {
+  background: #964b6d;
+}
+.scr-bonus-word-triple {
+  background: #b73d61;
+}
+.scr-bonus-star {
+  background: #b47a32;
+  color: #ffe6a0;
+  font-size: 1rem;
+}
+
+.scr-bonus-list li > span:last-child {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.scr-bonus-list strong {
+  color: var(--scr-ink);
+  font-size: 0.75rem;
+}
+
+.scr-bonus-list small {
+  color: var(--scr-muted);
+  font-size: 0.64rem;
+}
+
+.scr-rule-card {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border-left: 2px solid var(--scr-amber);
+  background: rgba(255, 211, 107, 0.07);
+}
+
+.scr-rule-card p {
+  margin: 0.5rem 0 0;
+  color: var(--scr-ink);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.scr-help-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+  color: var(--scr-muted);
+  font-size: 0.66rem;
+}
+
+.scr-help-footer-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--scr-cyan);
+  box-shadow: 0 0 10px var(--scr-cyan);
+}
+
+.scr-joker-dialog {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+.scr-joker-dialog h3 {
+  margin: 0;
+}
+
+.scr-joker-dialog label,
+.scr-joker-dialog #scr-joker-help {
+  color: var(--scr-muted);
+  font-size: 0.78rem;
+}
+
+.scr-joker-dialog input {
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 1px solid var(--scr-cyan);
+  border-radius: 0.65rem;
+  background: rgba(3, 15, 34, 0.7);
+  color: var(--scr-ink);
+  font-size: 2rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1040px) {
+  .scr-game-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scr-help {
+    position: static;
+  }
+}
+
+@media (max-width: 950px) and (orientation: landscape) {
+  .scr-game-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scr-help {
+    display: none;
+  }
+
+  .scr-session-header {
+    padding-top: 0;
+  }
+
+  .scr-telemetry {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .scr-board-panel {
+    padding: 0.65rem;
+  }
+
+  .scr-board {
+    width: min(100%, 390px);
+  }
+
+  .scr-rack-panel,
+  .scr-action-panel {
+    padding: 0.65rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .scr-game-container {
+    gap: 0.65rem;
+  }
+
+  .scr-session-header {
+    align-items: flex-start;
+    padding-top: 0.2rem;
+  }
+
+  .scr-session-header h1 {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+  }
+
+  .scr-session-tag {
+    min-width: 6.3rem;
+    padding: 0.45rem 0.58rem;
+  }
+
+  .scr-header {
+    gap: 0.5rem;
+    padding: 0.65rem 0.7rem;
+  }
+
+  .scr-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scr-board {
+    gap: 2px;
+    padding: 0.28rem;
+    border-radius: 0.65rem;
+  }
+
+  .scr-cell {
+    border-radius: 0.18rem;
+  }
+
+  .scr-board-note,
+  .scr-rack-instruction {
+    font-size: 0.68rem;
+  }
+
+  .scr-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scr-controls button,
+  .scr-controls #scr-btn-play {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scr-cell,
+  .scr-rack .scr-tile {
+    transition: none;
+  }
+}

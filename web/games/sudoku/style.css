@@ -1,0 +1,501 @@
+/* Direction B — refonte ciblée du jeu Sudoku */
+
+body.in-game.game-sudoku .sudoku-container {
+  width: min(100%, 1180px);
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+body.in-game.game-sudoku .sdk-playfield {
+  min-width: 0;
+  padding: 1.35rem;
+  border: 1px solid rgba(125, 249, 255, 0.14);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(11, 34, 70, 0.96), rgba(6, 20, 42, 0.98)),
+    repeating-linear-gradient(90deg, transparent 0, transparent 31px, rgba(125, 249, 255, 0.025) 32px);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+body.in-game.game-sudoku .sdk-header {
+  position: static;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  z-index: auto;
+}
+
+body.in-game.game-sudoku .sdk-heading {
+  min-width: 0;
+}
+
+body.in-game.game-sudoku .sdk-kicker,
+body.in-game.game-sudoku .sdk-side-kicker {
+  display: block;
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+body.in-game.game-sudoku .sdk-heading h2 {
+  margin: 0.45rem 0 0.35rem;
+  color: var(--text-primary);
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+body.in-game.game-sudoku .sdk-heading p {
+  max-width: 570px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+body.in-game.game-sudoku .sdk-session-readout {
+  display: grid;
+  flex-shrink: 0;
+  gap: 0.3rem;
+  min-width: 125px;
+  padding: 0.7rem 0.8rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(4, 14, 31, 0.54);
+}
+
+body.in-game.game-sudoku .sdk-readout-label,
+body.in-game.game-sudoku .sdk-number-heading > span:last-child {
+  color: var(--text-secondary);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.in-game.game-sudoku #sdk-filled-value {
+  color: var(--accent);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body.in-game.game-sudoku .sdk-progress-block {
+  margin-top: 1.25rem;
+}
+
+body.in-game.game-sudoku .sdk-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body.in-game.game-sudoku .sdk-progress {
+  width: 100%;
+  height: 4px;
+  margin-top: 0.55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(125, 249, 255, 0.12);
+}
+
+body.in-game.game-sudoku #sdk-progress-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), #ffc857);
+  box-shadow: 0 0 12px rgba(125, 249, 255, 0.45);
+  transition: width 0.22s ease;
+}
+
+body.in-game.game-sudoku .sdk-board-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+
+body.in-game.game-sudoku .sdk-board-column {
+  display: flex;
+  min-width: 0;
+  justify-content: center;
+}
+
+body.in-game.game-sudoku #sudoku-grid {
+  width: min(100%, 680px);
+  max-width: 680px;
+  margin: 0;
+  gap: 2px;
+  aspect-ratio: 1;
+  border: 2px solid rgba(125, 249, 255, 0.42);
+  border-radius: 12px;
+  background: rgba(125, 249, 255, 0.19);
+  box-shadow:
+    0 18px 32px rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(125, 249, 255, 0.06);
+  overflow: hidden;
+}
+
+body.in-game.game-sudoku .grid-cell {
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: rgba(7, 25, 54, 0.94);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: clamp(0.95rem, 3.1vw, 1.55rem);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+body.in-game.game-sudoku .grid-cell.alt-block {
+  background: rgba(18, 51, 93, 0.72);
+}
+
+body.in-game.game-sudoku .grid-cell:nth-child(3n):not(:nth-child(9n)) {
+  border-right: 2px solid rgba(125, 249, 255, 0.25);
+}
+
+body.in-game.game-sudoku .grid-cell:nth-child(n + 19):nth-child(-n + 27),
+body.in-game.game-sudoku .grid-cell:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 2px solid rgba(125, 249, 255, 0.25);
+}
+
+body.in-game.game-sudoku .grid-cell:hover {
+  background: rgba(36, 201, 223, 0.2);
+}
+
+body.in-game.game-sudoku .grid-cell:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 3px solid var(--bg-primary);
+  outline-offset: -3px;
+  box-shadow:
+    inset 0 0 0 3px var(--accent),
+    0 0 14px rgba(125, 249, 255, 0.32);
+}
+
+body.in-game.game-sudoku .grid-cell.selected {
+  background: var(--accent);
+  color: #041a31;
+  box-shadow: inset 0 0 0 2px rgba(245, 254, 255, 0.72);
+}
+
+body.in-game.game-sudoku .grid-cell.highlight {
+  background: rgba(36, 201, 223, 0.22);
+}
+
+body.in-game.game-sudoku .grid-cell.same-num {
+  background: rgba(255, 200, 87, 0.22);
+  color: #fff1c6;
+}
+
+body.in-game.game-sudoku .grid-cell.fixed {
+  color: #b8d8ea;
+  font-weight: 800;
+}
+
+body.in-game.game-sudoku .grid-cell.error {
+  color: #ff8b8b;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+body.in-game.game-sudoku .grid-cell.selected.error {
+  color: #fff;
+  background: #d65365;
+}
+
+body.in-game.game-sudoku .notes-grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 0.1rem;
+}
+
+body.in-game.game-sudoku .notes-grid span {
+  color: var(--accent);
+  font-size: clamp(0.42rem, 1.25vw, 0.68rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+body.in-game.game-sudoku .sdk-side-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100%;
+  padding-left: 1.25rem;
+  border-left: 1px solid rgba(125, 249, 255, 0.16);
+}
+
+body.in-game.game-sudoku .sdk-selection-status {
+  min-height: 2.65rem;
+  padding: 0.7rem 0.75rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(4, 14, 31, 0.54);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+body.in-game.game-sudoku .sdk-tool-heading {
+  margin-top: 1.35rem;
+}
+
+body.in-game.game-sudoku .sdk-tool-heading h3 {
+  margin: 0.55rem 0 0;
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  letter-spacing: -0.025em;
+}
+
+body.in-game.game-sudoku .sudoku-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0.85rem 0 1.35rem;
+}
+
+body.in-game.game-sudoku .control-btn {
+  min-height: 43px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(125, 249, 255, 0.18);
+  border-radius: 9px;
+  background: rgba(18, 51, 93, 0.62);
+  color: var(--text-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+body.in-game.game-sudoku .control-btn:hover,
+body.in-game.game-sudoku .control-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+body.in-game.game-sudoku .control-btn:focus-visible,
+body.in-game.game-sudoku .num-btn:focus-visible {
+  outline: 3px solid var(--bg-primary);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px var(--accent);
+}
+
+body.in-game.game-sudoku .control-btn.active {
+  border-color: var(--accent);
+  background: rgba(36, 201, 223, 0.2);
+  color: var(--accent);
+}
+
+body.in-game.game-sudoku .sdk-number-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+body.in-game.game-sudoku .number-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+body.in-game.game-sudoku .num-btn {
+  aspect-ratio: 1.35;
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid rgba(125, 249, 255, 0.18);
+  border-radius: 9px;
+  background: rgba(18, 51, 93, 0.62);
+  color: var(--text-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease,
+    opacity 0.14s ease;
+}
+
+body.in-game.game-sudoku .num-btn:hover {
+  border-color: var(--accent);
+  background: rgba(36, 201, 223, 0.18);
+  color: var(--accent);
+}
+
+body.in-game.game-sudoku .num-btn.completed {
+  border-color: rgba(255, 200, 87, 0.38);
+  background: rgba(255, 200, 87, 0.1);
+  color: #ffc857;
+  opacity: 0.58;
+  pointer-events: none;
+}
+
+body.in-game.game-sudoku .sdk-side-note {
+  margin: auto 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(125, 249, 255, 0.14);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+body.in-game.game-sudoku .sdk-status {
+  min-height: 2.5rem;
+  margin-top: 1rem;
+  padding: 0.72rem 0.85rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(4, 14, 31, 0.52);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+body.in-game.game-sudoku .sdk-status[data-state='success'] {
+  border-left-color: #6ee7b7;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+body.in-game.game-sudoku .sdk-status[data-state='hint'] {
+  border-left-color: #ffc857;
+  background: rgba(255, 200, 87, 0.1);
+}
+
+@media (max-width: 900px) {
+  body.in-game.game-sudoku .sdk-playfield {
+    padding: 1rem;
+  }
+
+  body.in-game.game-sudoku .sdk-board-row {
+    grid-template-columns: minmax(0, 1fr) 235px;
+    gap: 1rem;
+  }
+
+  body.in-game.game-sudoku .sdk-side-panel {
+    padding-left: 1rem;
+  }
+}
+
+@media (max-width: 760px) {
+  body.in-game.game-sudoku .sudoku-container {
+    gap: 0.75rem;
+  }
+
+  body.in-game.game-sudoku .sdk-header {
+    display: block;
+  }
+
+  body.in-game.game-sudoku .sdk-session-readout {
+    display: inline-grid;
+    margin-top: 0.9rem;
+  }
+
+  body.in-game.game-sudoku .sdk-board-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  body.in-game.game-sudoku .sdk-side-panel {
+    min-height: auto;
+    padding: 1rem 0 0;
+    border-top: 1px solid rgba(125, 249, 255, 0.16);
+    border-left: 0;
+  }
+
+  body.in-game.game-sudoku #sudoku-grid {
+    width: min(100%, 430px);
+  }
+
+  body.in-game.game-sudoku .sudoku-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body.in-game.game-sudoku .sdk-side-note {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  body.in-game.game-sudoku .sdk-playfield {
+    padding: 0.8rem;
+  }
+
+  body.in-game.game-sudoku .sdk-board-row {
+    margin-top: 1rem;
+  }
+
+  body.in-game.game-sudoku #sudoku-grid {
+    border-radius: 9px;
+  }
+
+  body.in-game.game-sudoku .sudoku-controls {
+    gap: 0.35rem;
+  }
+
+  body.in-game.game-sudoku .control-btn {
+    min-height: 40px;
+    padding: 0.45rem 0.2rem;
+    font-size: 0.68rem;
+  }
+
+  body.in-game.game-sudoku .number-pad {
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 760px) and (orientation: landscape) {
+  body.in-game.game-sudoku .sdk-board-row {
+    grid-template-columns: minmax(0, 1fr) 225px;
+  }
+
+  body.in-game.game-sudoku .sdk-side-panel {
+    padding: 0.75rem 0 0 0.9rem;
+    border-top: 0;
+    border-left: 1px solid rgba(125, 249, 255, 0.16);
+  }
+
+  body.in-game.game-sudoku .sudoku-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.in-game.game-sudoku #sdk-progress-bar,
+  body.in-game.game-sudoku .grid-cell,
+  body.in-game.game-sudoku .control-btn,
+  body.in-game.game-sudoku .num-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,51 @@
+name: Arcade web CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run build:web
+      - run: npm run validate:web
+      - run: npm run test:contracts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:web -- --workers=1
+      - name: Auditer les 16 jeux
+        shell: bash
+        run: |
+          node scripts/playwright-static-server.js > /tmp/arcade-web-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8081/ -o /dev/null
+          npm run audit:mobile-portrait
+          npm run audit:runtime
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audits-web
+          path: output/audits/
+          if-no-files-found: ignore
+
+  # Les références visuelles historiques ont été produites sous Windows.
+  legacy:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npm run test:e2e -- --workers=1 --update-snapshots=none

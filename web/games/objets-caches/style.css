@@ -1,0 +1,469 @@
+/* ========================================================================
+   REFONTE DIRECTION B — OBJETS CACHÉS / VISUAL SEARCH CASEFILE
+   ======================================================================== */
+
+body.in-game.game-objets-caches .oc-playfield {
+  width: min(100%, 1440px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(0.7rem, 2vw, 1.5rem) clamp(0.65rem, 2.5vw, 2rem) 2.5rem;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+body.in-game.game-objets-caches .oc-game-shell {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+  width: 100%;
+}
+
+body.in-game.game-objets-caches .oc-session-header {
+  position: static;
+  z-index: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.6fr);
+  gap: 1.5rem;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border: 1px solid rgba(74, 151, 190, 0.42);
+  border-radius: 1.1rem;
+  background: linear-gradient(135deg, rgba(9, 29, 57, 0.95), rgba(8, 21, 43, 0.92));
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body.in-game.game-objets-caches .oc-kicker {
+  margin: 0 0 0.45rem;
+  color: #65d4ea;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+body.in-game.game-objets-caches .oc-title-row,
+body.in-game.game-objets-caches .oc-timer-meta,
+body.in-game.game-objets-caches .oc-target-panel-head,
+body.in-game.game-objets-caches .oc-scene-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+body.in-game.game-objets-caches .oc-title-row h1 {
+  margin: 0;
+  color: #f7f9ff;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+body.in-game.game-objets-caches .oc-level-readout,
+body.in-game.game-objets-caches .oc-target-count {
+  flex: 0 0 auto;
+  padding: 0.42rem 0.62rem;
+  border: 1px solid rgba(101, 212, 234, 0.4);
+  border-radius: 0.5rem;
+  background: rgba(8, 56, 82, 0.46);
+  color: #b8f5ff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+body.in-game.game-objets-caches .oc-level-readout strong {
+  color: #fff0ad;
+  font-size: 0.85rem;
+}
+
+body.in-game.game-objets-caches .oc-session-copy {
+  max-width: 42rem;
+  margin: 0.55rem 0 0;
+  color: rgba(225, 235, 249, 0.7);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+body.in-game.game-objets-caches .oc-timer-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+body.in-game.game-objets-caches .oc-timer-meta {
+  color: rgba(225, 235, 249, 0.66);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.in-game.game-objets-caches .oc-timer-meta strong {
+  color: #fff0ad;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+body.in-game.game-objets-caches .oc-timer-container {
+  width: 100%;
+  height: 0.55rem;
+  overflow: hidden;
+  border: 1px solid rgba(101, 212, 234, 0.28);
+  border-radius: 999px;
+  background: rgba(4, 13, 30, 0.86);
+}
+
+body.in-game.game-objets-caches .oc-timer-bar {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #58e0ad, #ffd467);
+  box-shadow: 0 0 18px rgba(88, 224, 173, 0.4);
+  transition:
+    width 100ms linear,
+    background-color 220ms ease;
+}
+
+body.in-game.game-objets-caches .oc-hunt-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.25fr) minmax(0, 1fr);
+  gap: clamp(0.85rem, 2vw, 1.35rem);
+  align-items: stretch;
+}
+
+body.in-game.game-objets-caches .oc-target-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(0.85rem, 1.7vw, 1.2rem);
+  border: 1px solid rgba(74, 151, 190, 0.34);
+  border-radius: 1rem;
+  background: rgba(8, 26, 52, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+body.in-game.game-objets-caches .oc-target-panel-head {
+  align-items: flex-start;
+}
+
+body.in-game.game-objets-caches .oc-target-panel-head h2 {
+  margin: 0;
+  color: #f7f9ff;
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+body.in-game.game-objets-caches .oc-target-count {
+  color: #fff0ad;
+  border-color: rgba(255, 212, 103, 0.42);
+  background: rgba(88, 67, 19, 0.35);
+}
+
+body.in-game.game-objets-caches .oc-targets-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  justify-content: stretch;
+  align-content: start;
+  width: 100%;
+  margin: 0;
+  font-size: 1rem;
+}
+
+body.in-game.game-objets-caches .oc-target-item {
+  display: grid;
+  min-width: 0;
+  min-height: 4.1rem;
+  place-items: center;
+  padding: 0.35rem;
+  border: 1px solid rgba(101, 212, 234, 0.3);
+  border-radius: 0.65rem;
+  background: rgba(16, 48, 86, 0.58);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    border-color 180ms ease,
+    filter 180ms ease;
+}
+
+body.in-game.game-objets-caches .oc-target-item img {
+  display: block;
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.3));
+}
+
+body.in-game.game-objets-caches .oc-target-item.found-target {
+  border-color: rgba(91, 224, 177, 0.65);
+  background: rgba(16, 101, 85, 0.35);
+  filter: grayscale(1);
+  opacity: 0.48;
+  transform: scale(0.9);
+}
+
+body.in-game.game-objets-caches .oc-status {
+  min-height: 3.2rem;
+  margin: auto 0 0;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid rgba(136, 171, 215, 0.22);
+  border-left: 3px solid rgba(136, 171, 215, 0.52);
+  border-radius: 0.6rem;
+  background: rgba(4, 13, 30, 0.36);
+  color: rgba(225, 235, 249, 0.72);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+body.in-game.game-objets-caches .oc-status[data-state='success'] {
+  border-left-color: #5be0b1;
+  color: #b9f8df;
+}
+
+body.in-game.game-objets-caches .oc-status[data-state='error'] {
+  border-left-color: #ff7c82;
+  color: #ffd2d4;
+}
+
+body.in-game.game-objets-caches .oc-scene-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+body.in-game.game-objets-caches .oc-scene-meta {
+  padding: 0 0.15rem;
+  color: #65d4ea;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body.in-game.game-objets-caches #oc-scene-theme {
+  color: rgba(225, 235, 249, 0.7);
+  letter-spacing: 0.08em;
+}
+
+body.in-game.game-objets-caches .oc-scene {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 2px solid rgba(101, 212, 234, 0.5);
+  border-radius: 1rem;
+  background-color: #091d39;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  isolation: isolate;
+  outline: none;
+  touch-action: manipulation;
+}
+
+body.in-game.game-objets-caches .oc-scene::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid rgba(7, 20, 39, 0.44);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 900px rgba(5, 15, 32, 0.14);
+  content: '';
+  pointer-events: none;
+}
+
+body.in-game.game-objets-caches .oc-scene:focus-visible {
+  outline: 3px solid rgba(255, 212, 103, 0.9);
+  outline-offset: 4px;
+}
+
+body.in-game.game-objets-caches .oc-item {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.in-game.game-objets-caches .oc-item-img img {
+  display: block;
+  width: 3.7rem;
+  height: 3.7rem;
+  max-width: none;
+  object-fit: contain;
+  filter: drop-shadow(2px 4px 5px rgba(0, 0, 0, 0.46));
+  pointer-events: none;
+}
+
+body.in-game.game-objets-caches .oc-item:hover:not(:disabled) img,
+body.in-game.game-objets-caches .oc-item:focus-visible:not(:disabled) img {
+  filter: drop-shadow(0 0 7px rgba(255, 212, 103, 0.9)) brightness(1.08);
+}
+
+body.in-game.game-objets-caches .oc-item:focus-visible {
+  outline: 3px solid rgba(255, 212, 103, 0.9);
+  outline-offset: 4px;
+}
+
+body.in-game.game-objets-caches .oc-item.found {
+  animation: oc-casefile-pop 300ms ease forwards;
+  pointer-events: none;
+}
+
+body.in-game.game-objets-caches .oc-scene-hint {
+  margin: 0;
+  color: rgba(225, 235, 249, 0.58);
+  font-size: 0.73rem;
+  line-height: 1.35;
+  text-align: right;
+}
+
+body.in-game.game-objets-caches .oc-time-feedback {
+  z-index: 20;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 900;
+}
+
+@keyframes oc-casefile-pop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  55% {
+    opacity: 0.88;
+    transform: translate(-50%, -50%) scale(1.24);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+}
+
+@media (max-width: 980px) {
+  body.in-game.game-objets-caches .oc-session-header {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  body.in-game.game-objets-caches .oc-hunt-layout {
+    grid-template-columns: 1fr;
+  }
+
+  body.in-game.game-objets-caches .oc-target-panel {
+    order: 2;
+  }
+
+  body.in-game.game-objets-caches .oc-scene-column {
+    order: 1;
+  }
+
+  body.in-game.game-objets-caches .oc-targets-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  body.in-game.game-objets-caches .oc-playfield {
+    padding: 0.55rem 0.55rem 1.8rem;
+  }
+
+  body.in-game.game-objets-caches .oc-title-row h1 {
+    font-size: 1.35rem;
+  }
+
+  body.in-game.game-objets-caches .oc-session-copy {
+    font-size: 0.8rem;
+  }
+
+  body.in-game.game-objets-caches .oc-scene {
+    aspect-ratio: 1 / 1;
+    border-radius: 0.85rem;
+  }
+
+  body.in-game.game-objets-caches .oc-item {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  body.in-game.game-objets-caches .oc-item-img img {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  body.in-game.game-objets-caches .oc-target-item {
+    min-height: 3.55rem;
+  }
+
+  body.in-game.game-objets-caches .oc-target-item img {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+
+  body.in-game.game-objets-caches .oc-scene-hint {
+    text-align: left;
+  }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  body.in-game.game-objets-caches .oc-playfield {
+    padding-bottom: 1.15rem;
+  }
+
+  body.in-game.game-objets-caches .oc-session-header {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.65fr);
+  }
+
+  body.in-game.game-objets-caches .oc-hunt-layout {
+    grid-template-columns: minmax(190px, 0.28fr) minmax(0, 1fr);
+  }
+
+  body.in-game.game-objets-caches .oc-target-panel {
+    order: 1;
+  }
+
+  body.in-game.game-objets-caches .oc-scene-column {
+    order: 2;
+  }
+
+  body.in-game.game-objets-caches .oc-targets-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body.in-game.game-objets-caches .oc-scene {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.in-game.game-objets-caches .oc-timer-bar,
+  body.in-game.game-objets-caches .oc-item,
+  body.in-game.game-objets-caches .oc-target-item {
+    transition: none;
+  }
+
+  body.in-game.game-objets-caches .oc-item.found {
+    animation: none;
+    opacity: 0;
+  }
+}
