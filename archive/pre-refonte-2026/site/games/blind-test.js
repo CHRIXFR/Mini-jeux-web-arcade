@@ -12,7 +12,7 @@
 
     const DOM = {};
 
-    function initBlindTest(mountPoint) {
+    async function initBlindTest(mountPoint) {
         mountPoint.innerHTML = `
             <div id="blindtest-app" class="blindtest-container bt-playfield fade-in">
                 <div id="bt-topbar"></div>
@@ -88,7 +88,6 @@
         DOM.nextBtn.addEventListener('click', generateQuestion);
         DOM.replayBtn.addEventListener('click', () => playCurrentMelody());
 
-        loadData();
         window._blindTestGame = {
             state: STATE,
             generateQuestion,
@@ -96,7 +95,8 @@
             stop
         };
         window.arcade.registerGameCleanup(stop, 'blind-test');
-        showStartScreen();
+        await loadData();
+        if (mountPoint.isConnected && STATE.tracks.length >= 5) showStartScreen();
     }
 
     async function loadData() {

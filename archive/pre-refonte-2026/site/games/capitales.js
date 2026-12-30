@@ -15,7 +15,7 @@
     const DOM = {};
     const FLAG_BASE_PATH = 'images/flags/4x3';
 
-    function initCapitales(mountPoint) {
+    async function initCapitales(mountPoint) {
         mountPoint.innerHTML = `
             <div id="capitales-app" class="capitales-container cap-playfield fade-in">
                 <div id="cap-topbar"></div>
@@ -95,7 +95,6 @@
         }
 
         DOM.nextBtn.addEventListener('click', generateQuestion);
-        loadData();
 
         window._capitalesGame = {
             state: STATE,
@@ -105,8 +104,8 @@
         };
         window.arcade.registerGameCleanup(() => window._capitalesGame?.stop?.(), 'capitales');
 
-        // Afficher la modale de start après le chargement des données
-        showStartScreen();
+        await loadData();
+        if (mountPoint.isConnected && STATE.countries.length >= 5) showStartScreen();
     }
 
     async function loadData() {

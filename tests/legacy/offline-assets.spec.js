@@ -55,6 +55,8 @@ test.describe('Android familial et assets offline', () => {
   });
 
   test('Le service worker rend le hub et Capitales disponibles hors ligne apres preparation', async ({ page, context }) => {
+    // Ce scénario installe le cache, puis recharge le site et lance chacun des 16 jeux.
+    test.slow();
     await page.goto('/install.html');
     await page.evaluate(async () => {
       const registration = await navigator.serviceWorker.ready;

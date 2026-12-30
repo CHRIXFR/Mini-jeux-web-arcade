@@ -469,6 +469,14 @@ test.describe('Scrabble - Tests fonctionnels', () => {
     const diffModal = page.locator('#game-start-modal');
     await expect(diffModal).toBeVisible({ timeout: 10000 });
     await page.locator('.modal-diff-btn[data-diff="beginner"]').click();
+    // Un tirage sans mot possible provoque un échange au lieu du tour attendu.
+    await page.evaluate(() => {
+      let seed = 3;
+      Math.random = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+    });
     await page.locator('#modal-btn-start').click();
 
     // 3. Attendre la fin du chargement du dictionnaire
@@ -793,17 +801,16 @@ test.describe('Phase 36 - Revue sécurité et durcissement', () => {
 
     await page.goto('/?test=true&tour=off');
     await page.waitForSelector('.games-grid', { state: 'visible' });
-    await page.evaluate(async () => {
+    await page.evaluate(() => {
       const host = document.createElement('div');
       host.id = 'security-map-host';
       document.body.appendChild(host);
       const map = window.CapitalesMap.create(host);
-      await new Promise((resolve) => setTimeout(resolve, 250));
       map.show('France - Paris', 'fr');
     });
 
     const host = page.locator('#security-map-host');
-    await expect(host.locator('svg')).toHaveCount(1);
+    await expect(host.locator('svg')).toHaveCount(1, { timeout: 15000 });
     await expect(host.locator('script')).toHaveCount(0);
 
     const unsafeAttributes = await host.locator('svg').evaluate((svg) => {
@@ -1787,7 +1794,8 @@ test.describe('Phase 40 - Vague B : Objets Cachés', () => {
 
     await pauseHiddenObjectsTimer(page);
     await page.locator('.site-header').evaluate((element) => element.style.setProperty('display', 'none', 'important'));
-    await page.waitForTimeout(300);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('.oc-playfield img').evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
     await expect(page.locator('.oc-playfield')).toHaveScreenshot('ui-objets-caches-playfield.png');
   });
 
@@ -2348,7 +2356,7 @@ test.describe('Phase 42 - Vague C : Snake', () => {
       game.draw();
     });
     await page.locator('.site-header').evaluate((element) => element.style.setProperty('display', 'none', 'important'));
-    await page.waitForTimeout(120);
+    await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('.sk-workspace')).toHaveScreenshot('ui-snake-playfield.png');
   });
 

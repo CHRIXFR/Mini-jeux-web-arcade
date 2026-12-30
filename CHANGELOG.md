@@ -32,5 +32,6 @@ Les changements notables du projet sont consignés ici. Les messages de commits 
 
 ### Compatibilité
 
+- Le service worker utilise le cache de la v2 après mise à jour, même si le navigateur a déjà visité la v1.
 - La nouvelle base utilise `arcade_v2_*` sans migration des anciennes clés.
 - L’APK Android est exclu du release web v2 et fera l’objet d’un jalon séparé.
