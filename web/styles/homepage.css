@@ -163,8 +163,63 @@ body:not(.in-game) .theme-toggle:focus-visible {
   transform: translateY(-1px);
 }
 
-.mobile-menu-btn {
+body:not(.in-game) .mobile-menu-btn {
   display: none;
+}
+
+body:not(.in-game) .theme-toggle {
+  min-width: 0;
+  min-height: 0;
+}
+
+#featured-game,
+.catalogue-section {
+  scroll-margin-top: var(--arcade-header-height);
+}
+
+.hero-kicker,
+.section-kicker,
+.catalogue-note,
+.featured-stats span {
+  text-transform: uppercase;
+}
+
+#arcade-info {
+  margin: auto;
+  width: min(90vw, 28rem);
+  padding: 1.6rem;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--arcade-line);
+  border-radius: 1rem;
+}
+
+#arcade-info::backdrop {
+  background: rgba(2, 9, 24, 0.75);
+}
+
+#info-text {
+  margin: 1rem 0 1.5rem;
+}
+
+#avatar-changelog:focus-visible {
+  outline: 3px solid var(--arcade-cyan);
+  border-radius: 50%;
+}
+
+#avatar-changelog img,
+#avatar-changelog video {
+  display: block;
+}
+
+#avatar-changelog video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+#avatar-changelog video.is-playing {
+  opacity: 1;
 }
 
 body:not(.in-game) .hero {
@@ -407,7 +462,8 @@ body:not(.in-game) .hero {
   color: var(--arcade-white);
   font-size: clamp(3.4rem, 7vw, 7.4rem);
   font-weight: 600;
-  letter-spacing: -0.09em;
+  letter-spacing: -0.075em;
+  word-spacing: 0.08em;
   line-height: 0.86;
   text-shadow: 0 0 24px rgba(34, 232, 255, 0.16);
 }
@@ -816,6 +872,8 @@ body:not(.in-game) .game-card:not(.locked):not(.disabled):hover {
 }
 
 body:not(.in-game) .drag-handle {
+  border: none;
+  touch-action: none;
   top: 0.65rem;
   left: 2.25rem;
   padding: 0.2rem;
@@ -861,6 +919,8 @@ body:not(.in-game) .difficulty {
 }
 
 body:not(.in-game) .game-cta {
+  position: static;
+  cursor: pointer;
   min-height: 2rem;
   padding: 0.25rem 0.65rem;
   border: 1px solid rgba(34, 232, 255, 0.4);
@@ -873,12 +933,25 @@ body:not(.in-game) .game-cta {
   text-transform: uppercase;
 }
 
+.game-cta::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.game-card.is-moving,
+.game-card:focus-within {
+  outline: 2px solid var(--arcade-cyan);
+  outline-offset: -2px;
+}
+
 body:not(.in-game) .game-cta span {
   margin-left: 0.25rem;
   color: var(--arcade-cyan);
 }
 
 body:not(.in-game) .hs-badge {
+  pointer-events: none;
   top: 2.55rem;
   right: 0.8rem;
   padding: 0.15rem 0.45rem;
@@ -975,7 +1048,7 @@ body:not(.in-game) .hero-content > :nth-child(4) {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   body:not(.in-game) .site-header {
     padding: 0 0.8rem;
   }
@@ -1014,9 +1087,20 @@ body:not(.in-game) .hero-content > :nth-child(4) {
   body.mobile-nav-open .site-nav a {
     padding: 0.65rem 0;
   }
-  .mobile-menu-btn {
+  body:not(.in-game) .mobile-menu-btn {
     display: grid;
     order: 4;
+  }
+
+  #avatar-changelog {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  #avatar-changelog img,
+  #avatar-changelog video {
+    width: 3.5rem;
+    height: 3.5rem;
   }
   body:not(.in-game) .user-stats {
     margin-left: auto;
@@ -1198,22 +1282,45 @@ body:not(.in-game) .hero-content > :nth-child(4) {
   }
 }
 
-@media (min-width: 701px) {
-  body.light-mode:not(.in-game) .catalogue-section {
-    background: rgba(242, 248, 252, 0.9);
+@media (max-width: 380px) {
+  body:not(.in-game) .header-content {
+    gap: 0.2rem;
   }
+  .brand-name {
+    font-size: 0.78rem;
+  }
+  body:not(.in-game) .theme-toggle {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}
 
-  body.light-mode:not(.in-game) .catalogue-heading h2,
-  body.light-mode:not(.in-game) .featured-copy h2 {
-    color: #07182c;
-  }
+body.light-mode:not(.in-game) .catalogue-section {
+  background: rgba(242, 248, 252, 0.9);
+}
 
-  body.light-mode:not(.in-game) .game-card {
-    border-color: rgba(7, 58, 94, 0.18);
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(231, 242, 249, 0.96));
-  }
+body.light-mode:not(.in-game) .catalogue-heading h2,
+body.light-mode:not(.in-game) .featured-copy h2 {
+  color: #07182c;
+}
 
-  body.light-mode:not(.in-game) .game-card h3 {
-    color: #07182c;
-  }
+body.light-mode:not(.in-game) .game-card {
+  border-color: rgba(7, 58, 94, 0.18);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(231, 242, 249, 0.96));
+}
+
+body.light-mode:not(.in-game) .game-card h3 {
+  color: #07182c;
+}
+
+body.light-mode:not(.in-game) .catalogue-section {
+  --arcade-muted: #385676;
+  --arcade-cyan: #006780;
+  --arcade-white: #07182c;
+  --arcade-amber: #805100;
+}
+
+body.light-mode:not(.in-game) .game-index,
+body.light-mode:not(.in-game) .drag-handle {
+  color: #385676;
 }

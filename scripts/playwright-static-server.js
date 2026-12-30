@@ -8,7 +8,14 @@ const LEGACY = path.join(PROJECT, 'archive', 'pre-refonte-2026', 'site');
 const legacy = process.argv.includes('--legacy');
 const PORT = Number(process.env.PORT || (legacy ? 8080 : 8081));
 const ROOT = legacy ? LEGACY : WEB;
-const sharedPaths = ['games/data/', 'games/vendor/', 'images/flags/', 'images/objets-caches/'];
+const sharedPaths = [
+  'games/data/',
+  'games/vendor/',
+  'images/flags/',
+  'images/objets-caches/',
+  'images/avatar/',
+  'fonts/',
+];
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -21,7 +28,7 @@ const SECURITY_HEADERS = {
     "frame-ancestors 'none'",
     "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://gc.zgo.at",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
-    'font-src https://fonts.gstatic.com',
+    "font-src 'self'",
     "img-src 'self' data:",
     "media-src 'self' blob:",
     "connect-src 'self' https://api.github.com https://formspree.io https://mini-arcade.goatcounter.com",
@@ -34,6 +41,7 @@ const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
+  '.woff2': 'font/woff2',
   '.json': 'application/json; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.png': 'image/png',

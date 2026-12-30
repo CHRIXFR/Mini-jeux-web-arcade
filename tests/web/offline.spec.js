@@ -12,6 +12,8 @@ test('la mise à jour affiche la v2 même si le navigateur a conservé la v1', a
     }
     const otherSite = await caches.open('arcade-core-other');
     await otherSite.put('/other/index.html', new Response('Autre site'));
+    const earlierWeb = await caches.open('arcade-web-v2-3');
+    await earlierWeb.put('./index.html', new Response('Ancien décor'));
     localStorage.setItem('arcade_theme_fixed', 'dark');
   });
   await page.goto('/');
@@ -20,6 +22,7 @@ test('la mise à jour affiche la v2 même si le navigateur a conservé la v1', a
   await expect(page.locator('.game-card')).toHaveCount(16);
   const cacheNames = await page.evaluate(() => caches.keys());
   expect(cacheNames).not.toContain('arcade-core-v2026-05-01-3');
+  expect(cacheNames).not.toContain('arcade-web-v2-3');
   expect(cacheNames).toContain('arcade-core-other');
   await context.setOffline(true);
   await page.goto('/?source=pwa');
@@ -39,6 +42,8 @@ test('la base web reste jouable hors ligne après préparation du cache', async 
 
   await page.goto('/?source=offline-web');
   await expect(page.locator('.games-grid')).toBeVisible();
+  await page.locator('#avatar-changelog img').evaluate((image) => image.decode());
+  expect(await page.evaluate(async () => (await document.fonts.load('600 18px Outfit')).length)).toBeGreaterThan(0);
   await page.locator('.game-card').filter({ hasText: 'Paires' }).click();
   await expect(page.locator('#game-start-modal')).toBeVisible();
   await page.locator('#modal-btn-start').click();

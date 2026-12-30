@@ -1,11 +1,12 @@
 import { loadRegistry, findGame } from './registry.js';
 import { createRouter } from './router.js';
-import { createStorage } from './storage.js';
+import { createStorage, createCatalogue } from './storage.js';
 import { createServices } from './services.js';
-import { createGameView, createHome } from '../shared/templates.js';
+import { createGameView, createHome, showInfo } from '../shared/templates.js';
 
 const app = document.getElementById('app-container');
 const storage = createStorage();
+const catalogue = createCatalogue(storage);
 let games = [];
 let active = null;
 let activeStyle = null;
@@ -19,6 +20,14 @@ function setTheme(theme) {
   document.body.classList.toggle('dark-mode', theme !== 'light');
   const button = document.getElementById('theme-btn');
   if (button) button.textContent = theme === 'light' ? '☀️' : '🌙';
+  const mode = document.getElementById('theme-mode-btn');
+  if (mode) {
+    const random = storage.get('theme-mode', 'fixed') === 'random';
+    mode.textContent = random ? 'Mode aléatoire' : 'Mode fixe';
+    mode.setAttribute('aria-pressed', String(random));
+    document.querySelector('.hero-theme-mode-label').textContent =
+      (random ? 'Thème aléatoire au lancement' : 'Mode fixe actif') + ' · Thème actuel ' + button.textContent;
+  }
 }
 
 function toggleMobileNav() {
@@ -39,22 +48,33 @@ function toggleAudio() {
 function toggleThemeMode() {
   const next = storage.get('theme-mode', 'fixed') === 'fixed' ? 'random' : 'fixed';
   storage.set('theme-mode', next);
-  renderHome();
+  setTheme(storage.get('theme', 'dark'));
 }
 
 function bindChrome() {
+  document
+    .getElementById('help-btn')
+    .addEventListener('click', () =>
+      showInfo(
+        'Comment jouer ?',
+        'Choisissez un jeu, puis appuyez sur Commencer. La flèche de retour vous ramène au catalogue. Pour réorganiser les jeux, faites glisser la poignée ☰ ou utilisez les flèches du clavier.'
+      )
+    );
+  document.getElementById('audio-btn').textContent = services.audio.muted ? '🔇' : '🔊';
   document.getElementById('theme-btn')?.addEventListener('click', toggleTheme);
   document.getElementById('audio-btn')?.addEventListener('click', toggleAudio);
   document.getElementById('mobile-menu-btn')?.addEventListener('click', toggleMobileNav);
   document
     .querySelectorAll('[data-nav-home]')
     .forEach((node) => node.addEventListener('click', () => router.navigateHome()));
-  document.querySelectorAll('[data-nav-catalogue]').forEach((node) =>
-    node.addEventListener('click', (event) => {
-      event.preventDefault();
-      document.getElementById('games-grid-container')?.scrollIntoView({ behavior: 'smooth' });
-    })
-  );
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('[data-nav-section]');
+    if (!link) return;
+    event.preventDefault();
+    if (document.body.classList.contains('mobile-nav-open')) toggleMobileNav();
+    const target = document.getElementById(link.dataset.navSection);
+    (target?.closest('.catalogue-section') || target)?.scrollIntoView();
+  });
 }
 
 function removeGameStyle() {
@@ -91,16 +111,23 @@ function renderHome() {
     document.body.classList.remove(activeGameClass);
     activeGameClass = null;
   }
-  setTheme(storage.get('theme', 'dark'));
+  document.title = 'Arcade Minimaliste — Jeux Web';
+  document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
   app.replaceChildren(
     createHome({
-      games,
-      lastGameId: storage.get('last-game', null),
-      themeMode: storage.get('theme-mode', 'fixed'),
+      games: catalogue.order(games),
+      lastGameId: catalogue.lastGame(),
+      getRecord(id) {
+        const best = catalogue.record(id);
+        if (!best) return null;
+        return best.type === 'time' ? services.formatTime(best.score) : best.score;
+      },
+      onOrder: (ids) => storage.set('custom_order', ids),
       onGameSelect: (id) => router.navigateGame(id),
       onThemeMode: toggleThemeMode,
     })
   );
+  setTheme(storage.get('theme', 'dark'));
   services.audio.setContext('base');
 }
 
@@ -122,6 +149,7 @@ async function renderGame(route) {
   activeGameClass = `game-${game.id}`;
   document.body.classList.add(activeGameClass);
   storage.set('last-game', game.id);
+  if (storage.get('theme-mode') === 'random') setTheme(Math.random() < 0.5 ? 'dark' : 'light');
   document.title = `${game.name} — Arcade Minimaliste`;
   const view = createGameView({ onHome: () => router.navigateHome() });
   app.replaceChildren(view.view);
@@ -156,7 +184,11 @@ const router = createRouter((route) => {
   }
   renderGame(route);
 });
-const services = createServices({ storage, router });
+const services = createServices({
+  storage,
+  router,
+  onResult: (result) => catalogue.saveRecord(router.parse().id, result),
+});
 
 async function start() {
   try {

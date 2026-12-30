@@ -1,7 +1,7 @@
 import { createModalService } from '../shared/modal.js';
 import { createTopbarService } from '../shared/topbar.js';
 
-export function createServices({ storage, router }) {
+export function createServices({ storage, router, onResult }) {
   const testMode = new URLSearchParams(location.search).has('test');
   let audioContext = null;
   let melodyTimers = [];
@@ -101,7 +101,7 @@ export function createServices({ storage, router }) {
       playTone(150, 'sawtooth', 0.25, 0.12);
     },
   };
-  const modal = createModalService({ router });
+  const modal = createModalService({ router, onResult });
   const topbar = createTopbarService();
   const dictionary = {
     words: null,

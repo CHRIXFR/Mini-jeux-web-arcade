@@ -10,6 +10,7 @@
       content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; form-action 'self';"
     />
     <title>Arcade Minimaliste — Jeux Web</title>
+    <link rel="preload" href="./fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./styles/app.css" />
     <link rel="icon" href="./images/app-icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -24,9 +25,11 @@
           >
         </h1>
         <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
-          <a href="#/" data-nav-home>Accueil</a><a href="#games-grid-container" data-nav-catalogue>Tous les jeux</a>
+          <a href="#featured-game" data-nav-section="featured-game">À la une</a>
+          <a href="#games-grid-container" data-nav-catalogue data-nav-section="games-grid-container">Tous les jeux</a>
         </nav>
         <div class="user-stats">
+          <button type="button" class="theme-toggle" id="help-btn" aria-label="Aide" aria-haspopup="dialog">❓</button>
           <button
             id="theme-btn"
             class="theme-toggle"
@@ -59,6 +62,114 @@
       </div>
     </header>
     <main id="app-container" aria-live="polite"><p class="app-no-script">Chargement du catalogue…</p></main>
+    <template id="home-template">
+      <section id="home-page" class="view">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-sun"></div>
+            <div class="hero-mountain hero-mountain-back"></div>
+            <div class="hero-mountain hero-mountain-front"></div>
+            <div class="hero-grid-floor"></div>
+            <div class="hero-cabinet">
+              <div class="hero-cabinet-screen">PLAY<br /><span>MORE</span></div>
+              <div class="hero-cabinet-stick"></div>
+              <div class="hero-cabinet-button hero-cabinet-button-a"></div>
+              <div class="hero-cabinet-button hero-cabinet-button-b"></div>
+            </div>
+          </div>
+          <div class="hero-content">
+            <p class="hero-kicker"><span data-count></span> jeux <span aria-hidden="true">·</span> Jouez partout</p>
+            <h2 class="hero-title" id="hero-title"><span>Petits jeux.</span> <span>Grands moments.</span></h2>
+            <p class="subtitle">
+              Des jeux courts, accessibles et sans installation, pour faire une pause où que vous soyez.
+            </p>
+            <div class="hero-actions">
+              <button
+                type="button"
+                class="btn-primary hero-btn-primary"
+                aria-label="Voir les jeux"
+                data-nav-section="games-grid-container"
+              >
+                Découvrir les jeux <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="hero-theme-controls">
+              <button type="button" id="theme-mode-btn" class="btn-secondary hero-theme-mode-btn"></button>
+              <span class="hero-theme-mode-label"></span>
+            </div>
+            <div class="hero-meta">
+              <span class="hero-chip"><strong data-count></strong> jeux</span>
+              <span class="hero-chip">Sans installation</span>
+              <span class="hero-chip">Records locaux</span>
+            </div>
+          </div>
+          <p class="hero-side-note" aria-hidden="true">JEUX<br />PARTOUT<br />TOUJOURS<span></span></p>
+        </section>
+        <section id="featured-game" class="featured-section" aria-labelledby="featured-title">
+          <div class="featured-copy">
+            <p class="section-kicker">À la une <span aria-hidden="true">/</span> Session courte</p>
+            <h2 id="featured-title"></h2>
+            <p class="featured-description"></p>
+            <div class="featured-meta"><span data-mode></span><span>Jouable partout</span></div>
+            <button type="button" class="btn-primary featured-cta">
+              Jouer maintenant <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="featured-stage">
+            <div class="featured-stage-glow" aria-hidden="true"></div>
+            <div class="featured-board" aria-hidden="true">
+              <div class="featured-board-grid"></div>
+              <span class="feature-block feature-block-i"></span>
+              <span class="feature-block feature-block-t"></span>
+              <span class="feature-block feature-block-l"></span>
+            </div>
+            <div class="featured-stats">
+              <div><span>Mode</span><strong data-mode></strong></div>
+              <div><span>Record local</span><strong data-record></strong></div>
+              <div><span>Prochain</span><strong data-icon></strong></div>
+            </div>
+          </div>
+        </section>
+        <section class="catalogue-section" aria-labelledby="games-title">
+          <div class="catalogue-heading">
+            <div>
+              <p class="section-kicker">Le catalogue</p>
+              <h2 id="games-title">Tous les jeux</h2>
+            </div>
+            <p class="catalogue-note">
+              <b data-count></b> jeux <span aria-hidden="true">·</span> Du fun, tout simplement
+            </p>
+          </div>
+          <div id="games-grid-container" class="games-grid"></div>
+        </section>
+        <button id="avatar-changelog" type="button" aria-label="Voir les nouveautés" aria-haspopup="dialog">
+          <img src="./images/avatar/avatar.jpeg" alt="" width="100" height="100" />
+          <video loop muted playsinline width="100" height="100" aria-hidden="true"></video>
+        </button>
+      </section>
+    </template>
+    <template id="card-template">
+      <article class="game-card">
+        <div class="game-card-topline" aria-hidden="true">
+          <span class="game-index"></span><span class="game-signal"></span>
+        </div>
+        <button type="button" class="drag-handle">☰</button>
+        <div class="game-icon" aria-hidden="true"></div>
+        <div class="game-card-body">
+          <h3></h3>
+          <p></p>
+        </div>
+        <div class="game-meta">
+          <span class="difficulty"></span
+          ><button type="button" class="game-cta">Jouer <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+    </template>
+    <dialog id="arcade-info" aria-labelledby="info-title">
+      <h2 id="info-title"></h2>
+      <p id="info-text"></p>
+      <form method="dialog"><button class="btn-primary">Fermer</button></form>
+    </dialog>
     <noscript><p class="app-no-script">JavaScript est nécessaire pour jouer à l'arcade.</p></noscript>
     <script type="module" src="./app/bootstrap.js"></script>
   </body>

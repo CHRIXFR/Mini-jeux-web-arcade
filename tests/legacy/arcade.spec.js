@@ -1716,6 +1716,8 @@ test.describe('Phase 40 - Vague B : Capitales', () => {
     await expect(page.locator('#cap-flag-pic img')).toBeVisible();
     await expect(page.locator('.cap-option-btn')).toHaveCount(5);
     await expect(page.locator('.cap-option-btn').first()).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('#cap-flag-pic img').evaluate((flag) => flag.decode());
+    await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('.cap-playfield')).toHaveScreenshot('ui-capitales-playfield.png');
   });
 

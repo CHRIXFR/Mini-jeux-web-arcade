@@ -2,6 +2,13 @@
 
 Les changements notables du projet sont consignés ici. Les messages de commits `News:` restent affichés dans l’interface quand l’API GitHub est disponible, mais ce fichier constitue la référence versionnée.
 
+## [2.0.1] — 2026-12-30
+
+- Retour du décor de l’accueil, de la borne, de l’aperçu de Tetris, de l’avatar et des cartes numérotées. Le portrait reste visible sans lecture vidéo.
+- Lecture des anciens records, du dernier jeu et de l’ordre du catalogue. Les nouveaux résultats sont enregistrés séparément dans la v2.
+- Police Outfit livrée avec le site et disponible hors ligne. Les tests de Capitales attendent le décodage du drapeau et le chargement des polices.
+- Mise à jour des dépendances npm et renouvellement du cache hors ligne.
+
 ## [2.0.0] — 2026-12-30
 
 ### Ajouté

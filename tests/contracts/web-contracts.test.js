@@ -40,6 +40,20 @@ test('le nouveau namespace de stockage est distinct de l’ancien', () => {
   assert.doesNotMatch(storageSource, /arcade_theme_fixed/);
 });
 
+test('les records de la v2 conservent le meilleur score et le temps le plus court', async () => {
+  const { createStorage, createCatalogue } = await import(pathToFileURL(path.join(webRoot, 'app/storage.js')).href);
+  const data = new Map();
+  const backend = { getItem: (key) => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) };
+  const previous = createStorage('arcade', backend);
+  previous.set('hs_tetris', { score: 120, type: 'points' });
+  const catalogue = createCatalogue(createStorage('arcade_v2', backend), previous);
+  for (const score of [110, 150, 130]) catalogue.saveRecord('tetris', { score });
+  for (const score of [80, 60, 75]) catalogue.saveRecord('paires', { score, scoreType: 'time' });
+  assert.equal(catalogue.record('tetris').score, 150);
+  assert.equal(catalogue.record('paires').score, 60);
+  assert.equal(previous.get('hs_tetris').score, 120);
+});
+
 test('le routeur reconnait les routes publiques v2', async () => {
   const router = await import(pathToFileURL(path.join(webRoot, 'app/router.js')).href);
   assert.deepEqual(router.parseHash('#/'), { name: 'home' });
