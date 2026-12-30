@@ -13,7 +13,8 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    # Même image que la CI pour installer Chromium avec Playwright 1.59.
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

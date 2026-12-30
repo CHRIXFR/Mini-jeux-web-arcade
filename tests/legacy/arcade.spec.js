@@ -132,7 +132,7 @@ test.describe('Phase 40 - Vague A : Paires', () => {
     await page.waitForSelector('.games-grid', { state: 'visible' });
   });
 
-  test('Paires - grille accessible, feedback de paire et nouvelle partie', async ({ page }) => {
+  test('Paires - grille accessible, feedback de paire et nouvelle partie', async ({ page }, testInfo) => {
     const gameCard = page.locator('.game-card').filter({ hasText: 'Paires' });
     await gameCard.click();
     await page.locator('#modal-btn-start').click();
@@ -147,7 +147,11 @@ test.describe('Phase 40 - Vague A : Paires', () => {
     ));
     expect(flipDuration).toBeLessThanOrEqual(0.25);
     await expect(page.locator('#pa-status')).toHaveText('Choisissez une première carte.');
-    await expect(page.locator('.pa-playfield')).toHaveScreenshot('ui-paires-board.png');
+    await expect(page.locator('#pa-board-title')).toHaveText('Retournez les paires.');
+    // En 4K, le lissage du titre varie de 55 pixels sur les 679 168 de la capture.
+    await expect(page.locator('.pa-playfield')).toHaveScreenshot('ui-paires-board.png', {
+      maxDiffPixels: testInfo.project.name === 'desktop-chrome-2160p' ? 55 : 0,
+    });
 
     const pairIds = await page.evaluate(() => {
       const cards = [...document.querySelectorAll('#pa-grid .pa-card')];

@@ -77,6 +77,7 @@ class HangmanGame {
     document.querySelectorAll('.hg-key').forEach((k) => (k.disabled = true));
 
     await this.loadDictionary();
+    if (!this.container.isConnected) return;
 
     const dict = this.isDictionaryLoaded && this.fullDictionary.length > 0 ? this.fullDictionary : this.words;
     this.word = dict[Math.floor(Math.random() * dict.length)];
@@ -91,11 +92,12 @@ class HangmanGame {
 
   async loadDictionary() {
     if (this.isDictionaryLoaded) return;
+    const btn = this.container.querySelector('#hg-btn-reset');
     try {
-      const btn = document.getElementById('hg-btn-reset');
       if (btn) btn.textContent = 'Chargement dico...';
 
       const words = await this.services.dictionary.getWords();
+      if (!this.container.isConnected) return;
 
       this.fullDictionary = [];
       for (let word of words) {
@@ -106,10 +108,9 @@ class HangmanGame {
         }
       }
       this.isDictionaryLoaded = true;
-      if (btn) btn.textContent = 'Nouveau Mot';
     } catch (error) {
       console.error('Erreur chargement dico:', error);
-      const btn = document.getElementById('hg-btn-reset');
+    } finally {
       if (btn) btn.textContent = 'Nouveau Mot';
     }
   }

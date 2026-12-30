@@ -55,6 +55,29 @@ test.describe('nouveau socle web', () => {
     await expect(page.locator('#game-mount')).toHaveCount(0);
   });
 
+  test('quitter le Pendu pendant le chargement du dictionnaire permet de rejouer', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    const dictionary = Promise.withResolvers();
+    await page.route('**/*dictionary.json', async (route) => route.fulfill({ json: await dictionary.promise }));
+    await page.goto('/?test=true#/jeu/pendu');
+    const pending = page.waitForRequest('**/*dictionary.json');
+    await page.locator('#modal-btn-start').click();
+    await pending;
+    await expect(page.locator('#hg-btn-reset')).toBeDisabled();
+    await page.locator('.game-back-button').click();
+    await expect(page.locator('.games-grid')).toBeVisible();
+    dictionary.resolve(['ARCADE']);
+
+    await page.goto('/?test=true#/jeu/pendu');
+    await page.locator('#modal-btn-start').click();
+    await expect(page.locator('.hg-key').first()).toBeEnabled();
+    await page.locator('.hg-key[data-letter="A"]').click();
+    await expect(page.locator('.hg-letter-slot').filter({ hasText: 'A' })).toHaveCount(2);
+    expect(errors).toEqual([]);
+    await expect(page.locator('.hg-playfield')).toHaveCSS('grid-template-areas', /drawing/);
+  });
+
   test('le module web ne recrée pas le registre global et démarre Tetris', async ({ page }) => {
     await page.goto('/?test=true#/jeu/tetris');
     await page.locator('#modal-btn-start').click();
@@ -82,6 +105,9 @@ test.describe('nouveau socle web', () => {
   });
 
   test('les 16 entrées du registre peuvent être montées', async ({ page }) => {
+    test.slow();
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
     const ids = [
       'pendu',
       'mots-meles',
@@ -112,5 +138,6 @@ test.describe('nouveau socle web', () => {
       await page.goto('/?test=true#/');
       await expect(page.locator('.games-grid')).toBeVisible();
     }
+    expect(errors).toEqual([]);
   });
 });

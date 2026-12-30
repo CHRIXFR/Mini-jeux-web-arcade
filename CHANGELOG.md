@@ -2,7 +2,7 @@
 
 Les changements notables du projet sont consignés ici. Les messages de commits `News:` restent affichés dans l’interface quand l’API GitHub est disponible, mais ce fichier constitue la référence versionnée.
 
-## [Unreleased] — base web v2
+## [2.0.0] — 2026-12-30
 
 ### Ajouté
 
@@ -22,6 +22,7 @@ Les changements notables du projet sont consignés ici. Les messages de commits 
 - Suite Logique : distracteurs de formes rendus perceptiblement distincts.
 - Match-3 : formations L/T et fusion progressive des bonus prises en charge.
 - Remise en haut du viewport lors du lancement d’un jeu depuis le catalogue.
+- Le Pendu retrouve sa mise en page et peut être quitté pendant le chargement du dictionnaire.
 
 ### Organisation du dépôt
 
@@ -32,6 +33,7 @@ Les changements notables du projet sont consignés ici. Les messages de commits 
 
 ### Compatibilité
 
+- Les tests web et la publication Pages utilisent Ubuntu 24.04, compatible avec Chromium sous Playwright 1.59.
 - Le service worker utilise le cache de la v2 après mise à jour, même si le navigateur a déjà visité la v1.
 - La nouvelle base utilise `arcade_v2_*` sans migration des anciennes clés.
 - L’APK Android est exclu du release web v2 et fera l’objet d’un jalon séparé.
