@@ -1,0 +1,208 @@
+body.in-game.game-bataille-navale .bn-shell {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+body.in-game.game-bataille-navale .bn-content {
+  --bn-ink: #e7f5fa;
+  --bn-muted: #a9c5d0;
+  --bn-accent: #65d8e4;
+  color: var(--bn-ink);
+  margin-top: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #275566;
+  border-radius: 1rem;
+  background: #0a2332;
+}
+
+body.in-game.game-bataille-navale .bn-heading,
+body.in-game.game-bataille-navale .bn-board-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+body.in-game.game-bataille-navale .bn-heading {
+  align-items: start;
+}
+body.in-game.game-bataille-navale .bn-heading h1,
+body.in-game.game-bataille-navale .bn-handoff h1 {
+  margin: 0.25rem 0;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.1;
+}
+body.in-game.game-bataille-navale .bn-heading p,
+body.in-game.game-bataille-navale .bn-sidebar p,
+body.in-game.game-bataille-navale .bn-handoff p {
+  color: var(--bn-muted);
+  margin: 0.5rem 0;
+}
+body.in-game.game-bataille-navale .bn-eyebrow {
+  color: var(--bn-accent);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.in-game.game-bataille-navale .bn-status {
+  min-height: 3rem;
+  padding: 0.8rem 1rem;
+  margin: 1.3rem 0;
+  border-left: 3px solid var(--bn-accent);
+  background: #103a4a;
+  line-height: 1.4;
+}
+body.in-game.game-bataille-navale .bn-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 500px) minmax(200px, 1fr);
+  gap: clamp(1.2rem, 4vw, 3rem);
+}
+body.in-game.game-bataille-navale .bn-battle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+}
+body.in-game.game-bataille-navale .bn-board-panel {
+  min-width: 0;
+}
+body.in-game.game-bataille-navale .bn-board-heading {
+  margin-bottom: 0.7rem;
+}
+body.in-game.game-bataille-navale .bn-board-heading h2,
+body.in-game.game-bataille-navale .bn-sidebar h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+body.in-game.game-bataille-navale .bn-board-heading span {
+  color: var(--bn-muted);
+  font-size: 0.8rem;
+}
+body.in-game.game-bataille-navale .bn-grid {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+}
+body.in-game.game-bataille-navale .bn-axis {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  color: var(--bn-muted);
+  font-size: clamp(0.55rem, 1.5vw, 0.8rem);
+  font-weight: 700;
+}
+body.in-game.game-bataille-navale .bn-cell {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  border: 1px solid #285668;
+  border-radius: 3px;
+  background: #123b4e;
+  color: white;
+  font: 800 clamp(0.8rem, 2.8vw, 1.3rem)/1 sans-serif;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+body.in-game.game-bataille-navale .bn-cell:not(:disabled):hover {
+  background: #286d7c;
+  transform: scale(1.06);
+}
+body.in-game.game-bataille-navale .bn-cell:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 1px;
+  z-index: 1;
+}
+body.in-game.game-bataille-navale .bn-cell:disabled {
+  opacity: 1;
+  cursor: default;
+}
+body.in-game.game-bataille-navale .bn-ship {
+  background: #598c9b;
+  border-color: #9dc8d1;
+}
+body.in-game.game-bataille-navale .bn-hit {
+  background: #a63e42;
+  border-color: #f39992;
+}
+body.in-game.game-bataille-navale .bn-miss {
+  background: #1c5365;
+  color: #b6dce5;
+}
+body.in-game.game-bataille-navale .bn-sidebar {
+  padding-top: 0.25rem;
+}
+body.in-game.game-bataille-navale .bn-sidebar h2 {
+  margin-top: 0.5rem;
+  font-size: 1.45rem;
+}
+body.in-game.game-bataille-navale .bn-actions {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.2rem;
+}
+body.in-game.game-bataille-navale .bn-actions button {
+  width: 100%;
+}
+
+body.in-game.game-bataille-navale .bn-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+body.in-game.game-bataille-navale .bn-note {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-top: 1.2rem !important;
+}
+body.in-game.game-bataille-navale .bn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  color: var(--bn-muted);
+  font-size: 0.85rem;
+}
+body.in-game.game-bataille-navale .bn-pass {
+  margin: 0 0 1rem;
+}
+body.in-game.game-bataille-navale .bn-handoff {
+  min-height: 20rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.8rem;
+}
+body.in-game.game-bataille-navale .bn-intro {
+  color: var(--bn-muted);
+}
+
+@media (max-width: 700px) {
+  body.in-game.game-bataille-navale .bn-content {
+    padding: 0.85rem;
+  }
+  body.in-game.game-bataille-navale .bn-heading {
+    flex-wrap: wrap;
+  }
+  body.in-game.game-bataille-navale .bn-layout,
+  body.in-game.game-bataille-navale .bn-battle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.in-game.game-bataille-navale .bn-grid {
+    gap: 2px;
+  }
+  body.in-game.game-bataille-navale .bn-battle {
+    gap: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.in-game.game-bataille-navale .bn-cell {
+    transition: none;
+  }
+}

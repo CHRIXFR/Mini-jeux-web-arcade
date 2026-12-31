@@ -42,7 +42,7 @@ jobs:
       - run: npm run test:contracts
       - run: npx playwright install --with-deps chromium
       - run: npm run test:web -- --workers=1
-      - name: Auditer les 16 jeux
+      - name: Auditer les 17 jeux
         shell: bash
         run: |
           node scripts/playwright-static-server.js > /tmp/arcade-web-server.log 2>&1 &

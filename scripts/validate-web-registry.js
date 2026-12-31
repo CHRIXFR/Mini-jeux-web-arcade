@@ -14,7 +14,7 @@ function walk(directory) {
   });
 }
 
-if (!Array.isArray(games) || games.length !== 16) throw new Error('Le registre doit contenir exactement 16 jeux.');
+if (!Array.isArray(games) || games.length === 0) throw new Error('Le registre doit contenir au moins un jeu.');
 const ids = new Set();
 for (const game of games) {
   if (!game || !/^[a-z0-9-]+$/.test(game.id)) throw new Error(`Identifiant invalide : ${game?.id}`);

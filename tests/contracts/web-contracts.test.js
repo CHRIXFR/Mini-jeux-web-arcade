@@ -9,9 +9,9 @@ const root = path.resolve(__dirname, '../..');
 const webRoot = path.join(root, 'web');
 const registry = JSON.parse(fs.readFileSync(path.join(webRoot, 'app/game-registry.json'), 'utf8'));
 
-test('le registre web contient les 16 jeux et des chemins existants', () => {
-  assert.equal(registry.length, 16);
-  assert.equal(new Set(registry.map((game) => game.id)).size, 16);
+test('le registre web contient les jeux et des chemins existants', () => {
+  assert.ok(registry.some((game) => game.id === 'bataille-navale'));
+  assert.equal(new Set(registry.map((game) => game.id)).size, registry.length);
   for (const game of registry) {
     assert.match(game.id, /^[a-z0-9-]+$/);
     assert.ok(fs.existsSync(path.join(webRoot, game.module)));

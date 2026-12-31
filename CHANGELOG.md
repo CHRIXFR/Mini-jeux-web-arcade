@@ -2,6 +2,11 @@
 
 Les changements notables du projet sont consignés ici. Les messages de commits `News:` restent affichés dans l’interface quand l’API GitHub est disponible, mais ce fichier constitue la référence versionnée.
 
+## [2.0.4] — 2026-12-31
+
+- Ajout de la Bataille navale contre l’ordinateur ou à deux joueurs sur le même appareil, avec placement manuel ou aléatoire des navires.
+- Passage de l’appareil entre joueurs pour garder les flottes secrètes, et intégration aux audits et au mode hors ligne.
+
 ## [2.0.3] — 2026-12-31
 
 - Scrabble : l’interface reste réactive pendant la recherche de l’IA et les actions sont désactivées pendant son tour.

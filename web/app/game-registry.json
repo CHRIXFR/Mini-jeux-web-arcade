@@ -180,6 +180,18 @@
     "testId": "game-suite-logique"
   },
   {
+    "id": "bataille-navale",
+    "name": "Bataille navale",
+    "icon": "🚢",
+    "category": "stratégie",
+    "difficulty": "Solo / Local",
+    "description": "Placez votre flotte et coulez les navires adverses.",
+    "module": "games/bataille-navale/index.js",
+    "stylesheet": "games/bataille-navale/style.css",
+    "assets": [],
+    "testId": "game-bataille-navale"
+  },
+  {
     "id": "echecs",
     "name": "Échecs",
     "icon": "♟️",

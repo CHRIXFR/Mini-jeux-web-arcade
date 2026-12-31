@@ -19,14 +19,14 @@ test('la mise à jour affiche la v2 même si le navigateur a conservé la v1', a
   await page.goto('/');
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await page.reload();
-  await expect(page.locator('.game-card')).toHaveCount(16);
+  await expect(page.locator('.game-card')).toHaveCount(17);
   const cacheNames = await page.evaluate(() => caches.keys());
   expect(cacheNames).not.toContain('arcade-core-v2026-05-01-3');
   expect(cacheNames).not.toContain('arcade-web-v2-4');
   expect(cacheNames).toContain('arcade-core-other');
   await context.setOffline(true);
   await page.goto('/?source=pwa');
-  await expect(page.locator('.game-card')).toHaveCount(16);
+  await expect(page.locator('.game-card')).toHaveCount(17);
   expect(await page.evaluate(() => localStorage.getItem('arcade_theme_fixed'))).toBe('dark');
 });
 
@@ -48,4 +48,12 @@ test('la base web reste jouable hors ligne après préparation du cache', async 
   await expect(page.locator('#game-start-modal')).toBeVisible();
   await page.locator('#modal-btn-start').click();
   await expect(page.locator('#pa-grid .pa-card')).toHaveCount(12);
+  await page.evaluate(() => {
+    location.hash = '#/jeu/bataille-navale';
+  });
+  await expect(page.locator('#game-start-modal')).toBeVisible();
+  await page.locator('#modal-btn-start').click();
+  await page.locator('[data-action="random"]').click();
+  await page.locator('[data-action="confirm"]').click();
+  await expect(page.locator('[data-action="fire"]')).toHaveCount(100);
 });
