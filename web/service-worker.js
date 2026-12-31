@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'arcade-web-v2-5';
+const CACHE_VERSION = 'arcade-web-v2-6';
 const MANIFEST_URL = './app/precache-manifest.json';
 
 async function getPrecacheUrls() {
