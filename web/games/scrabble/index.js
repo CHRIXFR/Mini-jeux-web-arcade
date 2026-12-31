@@ -1,6 +1,6 @@
 /** scrabble — module ESM issu de la migration progressive. */
 
-class ScrabbleGame {
+export class ScrabbleGame {
   constructor(container, services) {
     this.container = container;
     this.services = services;
@@ -18,7 +18,8 @@ class ScrabbleGame {
     this.aiTimeout = null;
     this.tempMoves = []; // Tuiles placées pendant le tour actuel {r, c, letter, isJoker}
     this.dictionary = new Set();
-    this.trie = new TrieNode();
+    this.searchVersion = 0;
+    this.isSearching = false;
     this.isDictionaryLoaded = false;
     this.firstMove = true;
     this.difficulty = 'beginner'; // Difficulté par défaut
@@ -160,6 +161,8 @@ class ScrabbleGame {
   }
 
   stop() {
+    this.searchVersion++;
+    this.isSearching = false;
     if (this.aiTimeout) {
       clearTimeout(this.aiTimeout);
       this.aiTimeout = null;
@@ -219,28 +222,16 @@ class ScrabbleGame {
 
       const words = await this.services.dictionary.getWords();
 
-      for (const word of words) {
-        this.dictionary.add(word);
-        this.insertIntoTrie(word);
-      }
+      this.dictionary = new Set(words);
       this.isDictionaryLoaded = true;
       if (btn) {
         btn.textContent = 'Valider';
-        btn.removeAttribute('disabled');
       }
+      if (this.container.contains(btn)) this.updateTelemetry();
     } catch (error) {
       console.error('Erreur chargement dico:', error);
       this.services.toast('Erreur: Impossible de charger le dictionnaire.');
     }
-  }
-
-  insertIntoTrie(word) {
-    let node = this.trie;
-    for (const char of word) {
-      if (!node.children[char]) node.children[char] = new TrieNode();
-      node = node.children[char];
-    }
-    node.isEndOfWord = true;
   }
 
   initBag() {
@@ -531,13 +522,13 @@ class ScrabbleGame {
   }
 
   selectTile(index) {
-    if (this.currentTurn !== 'player') return;
+    if (this.currentTurn !== 'player' || this.isSearching || this.isGameOver) return;
     this.selectedTileIndex = this.selectedTileIndex === index ? null : index;
     this.renderRack();
   }
 
   handleCellClick(r, c) {
-    if (this.currentTurn !== 'player') return;
+    if (this.currentTurn !== 'player' || this.isSearching || this.isGameOver) return;
 
     // Si clic sur une cellule où une tuile a été placée ce tour, on la reprend
     const tempIdx = this.tempMoves.findIndex((m) => m.r === r && m.c === c);
@@ -586,13 +577,16 @@ class ScrabbleGame {
   }
 
   shuffleRack() {
+    if (this.currentTurn !== 'player' || this.isSearching || this.isGameOver) return;
     this.shuffle(this.playerRack);
+    this.selectedTileIndex = null;
     this.renderRack();
   }
 
   exchangePlayerLetters() {
-    if (this.currentTurn !== 'player') return;
+    if (this.currentTurn !== 'player' || this.isSearching || this.isGameOver || !this.isDictionaryLoaded) return;
     if (this.tempMoves.length > 0) this.cancelTempMove();
+    this.selectedTileIndex = null;
 
     // Peut échanger seulement si le sac a au moins autant de lettres que le chevalet
     if (this.bag.length < this.playerRack.length) {
@@ -617,6 +611,7 @@ class ScrabbleGame {
   }
 
   cancelTempMove() {
+    if (this.currentTurn !== 'player' || this.isSearching || this.isGameOver) return;
     this.tempMoves.forEach((m) => this.playerRack.push(m.isJoker ? '?' : m.letter));
     this.tempMoves = [];
     this.renderBoard();
@@ -624,6 +619,8 @@ class ScrabbleGame {
   }
 
   passTurn() {
+    if (this.currentTurn !== 'player' || this.isSearching || this.isGameOver || !this.isDictionaryLoaded) return;
+    this.selectedTileIndex = null;
     if (this.tempMoves.length > 0) this.cancelTempMove();
     this.hintMoves = null; // Effacer l'aide en cours
     this.consecutivePasses = (this.consecutivePasses || 0) + 1;
@@ -634,21 +631,17 @@ class ScrabbleGame {
     this.switchTurn();
   }
 
-  hintMove() {
-    if (this.currentTurn !== 'player') return;
+  async hintMove() {
+    if (this.currentTurn !== 'player' || this.isSearching || this.isGameOver || !this.isDictionaryLoaded) return;
     if (this.tempMoves.length > 0) this.cancelTempMove();
 
-    // Utilise temporairement le rack joueur dans la mécanique IA niveau Confirmé
-    const savedAiRack = this.aiRack;
-    const savedDiff = this.difficulty;
-    this.aiRack = [...this.playerRack];
-    this.difficulty = 'confirmed';
-
-    const possibleMoves = this.findAllValidAiMoves();
-
-    // Restaurer l'état IA
-    this.aiRack = savedAiRack;
-    this.difficulty = savedDiff;
+    const version = this.searchVersion;
+    this.isSearching = true;
+    this.updateTelemetry();
+    const possibleMoves = await this.findAllValidAiMoves([...this.playerRack], 'confirmed');
+    if (version !== this.searchVersion) return;
+    this.isSearching = false;
+    this.updateTelemetry();
 
     const isTestMode = new URLSearchParams(window.location.search).get('test') === 'true';
 
@@ -719,6 +712,7 @@ class ScrabbleGame {
   }
 
   validateMove() {
+    if (this.currentTurn !== 'player' || this.isSearching || this.isGameOver) return;
     if (this.tempMoves.length === 0) {
       this.services.toast('Placez au moins une lettre !');
       return;
@@ -967,6 +961,9 @@ class ScrabbleGame {
     const turnDetailEl = document.getElementById('scr-turn-detail');
     const statusEl = document.getElementById('scr-status');
 
+    const disabled = this.currentTurn !== 'player' || this.isSearching || this.isGameOver || !this.isDictionaryLoaded;
+    for (const button of this.container.querySelectorAll('.scr-controls button')) button.disabled = disabled;
+
     if (modeEl) modeEl.textContent = difficultyLabels[this.difficulty] || this.difficulty;
     if (placementEl) placementEl.textContent = this.tempMoves.length;
     if (placementDetailEl)
@@ -983,7 +980,9 @@ class ScrabbleGame {
             ? 'placement en cours'
             : 'placement libre';
     if (statusEl && !this.isGameOver) {
-      if (this.currentTurn === 'ai') {
+      if (this.isSearching && this.currentTurn === 'player') {
+        statusEl.textContent = 'Recherche d’une suggestion en cours.';
+      } else if (this.currentTurn === 'ai') {
         statusEl.textContent = "L'IA réfléchit à son prochain mot.";
       } else if (this.tempMoves.length > 0) {
         statusEl.textContent = `${this.tempMoves.length} tuile${this.tempMoves.length > 1 ? 's' : ''} en préparation. Validez ou annulez votre coup.`;
@@ -1009,9 +1008,11 @@ class ScrabbleGame {
     }
   }
 
-  aiPlay() {
+  async aiPlay() {
     // Recherche tous les coups possibles pour l'IA dans le temps imparti
-    const possibleMoves = this.findAllValidAiMoves();
+    const version = this.searchVersion;
+    const possibleMoves = await this.findAllValidAiMoves();
+    if (version !== this.searchVersion || this.isGameOver || this.currentTurn !== 'ai') return;
 
     if (possibleMoves.length > 0) {
       let chosenMove;
@@ -1078,6 +1079,7 @@ class ScrabbleGame {
         this.shuffle(this.bag);
         this.aiRack = [];
         this.fillAiRack();
+        this.updateStats();
         this.services.toast(`L'IA a échangé ses lettres`);
         this.consecutivePasses = 0;
       } else {
@@ -1094,10 +1096,10 @@ class ScrabbleGame {
     if (!this.isGameOver) this.switchTurn();
   }
 
-  findAllValidAiMoves() {
+  async findAllValidAiMoves(rack = this.aiRack, difficulty = this.difficulty) {
     // Brute-force simplifiée : tente de placer les mots du chevalet sur les points d'ancrage
     const validMoves = [];
-    const isRackEmpty = this.aiRack.length === 0;
+    const isRackEmpty = rack.length === 0;
     if (isRackEmpty) return validMoves;
 
     // Pour des raisons de performance, on limite la recherche drastiquement.
@@ -1134,8 +1136,6 @@ class ScrabbleGame {
     // Parcourt les ancres pour trouver les mots formables.
     // On scanne les mots du dictionnaire contenant au moins une lettre plaçable sur une ancre.
     // Pour la performance, la recherche est fortement limitée. Une vraie IA Scrabble utilise un GADDAG ou un Trie.
-    // On dispose d'un Trie ! On peut faire une recherche récursive depuis les ancres.
-
     // Logique IA :
     // 1. Trouver toutes les "ancres" (cases vides adjacentes aux cases remplies, plus le centre au premier coup).
     // 2. Pour chaque ancre, tenter une extension horizontale et verticale.
@@ -1147,12 +1147,14 @@ class ScrabbleGame {
 
     const startTime = performance.now();
     let timeLimit = 500; // ms par défaut
-    if (this.difficulty === 'beginner') timeLimit = 1000;
-    else if (this.difficulty === 'intermediate') timeLimit = 2000;
-    else if (this.difficulty === 'confirmed') timeLimit = 4000;
-    else if (this.difficulty === 'pro') timeLimit = 6000;
+    if (difficulty === 'beginner') timeLimit = 1000;
+    else if (difficulty === 'intermediate') timeLimit = 2000;
+    else if (difficulty === 'confirmed') timeLimit = 4000;
+    else if (difficulty === 'pro') timeLimit = 6000;
 
     let timeExceeded = false;
+    let sliceStart = startTime;
+    const version = this.searchVersion;
 
     for (const anchor of anchors) {
       if (timeExceeded) break;
@@ -1164,11 +1166,11 @@ class ScrabbleGame {
         const dc = dir === 0 ? 1 : 0;
 
         // Tente de placer de 1 à 7 lettres du chevalet à partir de cette ancre
-        for (let len = 1; len <= this.aiRack.length; len++) {
+        for (let len = 1; len <= rack.length; len++) {
           if (timeExceeded) break;
 
           // Obtient les permutations du chevalet de longueur `len`
-          const perms = this.getRackPermutations(len);
+          const perms = this.getRackPermutations(len, rack);
           for (const perm of perms) {
             // Vérifier la contrainte de temps
             if (performance.now() - startTime > timeLimit) {
@@ -1226,6 +1228,11 @@ class ScrabbleGame {
             for (const m of localTemp) {
               this.board[m.r][m.c] = null;
             }
+            if (performance.now() - sliceStart >= 12) {
+              await new Promise((resolve) => setTimeout(resolve, 0));
+              if (version !== this.searchVersion) return [];
+              sliceStart = performance.now();
+            }
           }
         }
       }
@@ -1234,9 +1241,9 @@ class ScrabbleGame {
     return validMoves;
   }
 
-  getRackPermutations(len) {
+  getRackPermutations(len, rack = this.aiRack) {
     const results = [];
-    const used = Array(this.aiRack.length).fill(false);
+    const used = Array(rack.length).fill(false);
 
     const permute = (current) => {
       if (current.length === len) {
@@ -1245,9 +1252,9 @@ class ScrabbleGame {
       }
       // Utilise un Set pour éviter les permutations en double
       const seen = new Set();
-      for (let i = 0; i < this.aiRack.length; i++) {
+      for (let i = 0; i < rack.length; i++) {
         if (used[i]) continue;
-        const letter = this.aiRack[i];
+        const letter = rack[i];
         if (seen.has(letter)) continue;
 
         seen.add(letter);
@@ -1413,13 +1420,6 @@ class ScrabbleGame {
         this.showHistoryModal(); // Rafraîchir
       }
     });
-  }
-}
-
-class TrieNode {
-  constructor() {
-    this.children = {};
-    this.isEndOfWord = false;
   }
 }
 

@@ -2,6 +2,12 @@
 
 Les changements notables du projet sont consignés ici. Les messages de commits `News:` restent affichés dans l’interface quand l’API GitHub est disponible, mais ce fichier constitue la référence versionnée.
 
+## [2.0.3] — 2026-12-31
+
+- Scrabble : l’interface reste réactive pendant la recherche de l’IA et les actions sont désactivées pendant son tour.
+- Scrabble : vérification du cumul des scores et des bonus sur plusieurs tours, et arrêt des recherches à la fermeture de la partie.
+- Renouvellement du cache hors ligne pour distribuer les corrections.
+
 ## [2.0.2] — 2026-12-30
 
 - Capitales conserve uniquement les éléments et attributs nécessaires au dessin de la carte, dans le site et son archive.
