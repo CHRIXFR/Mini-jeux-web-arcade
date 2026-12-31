@@ -180,6 +180,18 @@
     "testId": "game-suite-logique"
   },
   {
+    "id": "solitaire",
+    "name": "Solitaire",
+    "icon": "♠️",
+    "category": "cartes",
+    "difficulty": "Solo",
+    "description": "Rangez les cartes par couleur dans ce Solitaire classique.",
+    "module": "games/solitaire/index.js",
+    "stylesheet": "games/solitaire/style.css",
+    "assets": [],
+    "testId": "game-solitaire"
+  },
+  {
     "id": "mastermind",
     "name": "Mastermind",
     "icon": "🎯",

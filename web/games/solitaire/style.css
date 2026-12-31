@@ -1,0 +1,236 @@
+body.in-game.game-solitaire .sol-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+body.in-game.game-solitaire .sol-content {
+  --sol-muted: #a9c5c1;
+  --sol-accent: #9ce8cf;
+  color: #eef9f4;
+  margin-top: 1rem;
+  padding: clamp(0.8rem, 3vw, 2rem);
+  border: 1px solid #326454;
+  border-radius: 1rem;
+  background: #102c29;
+}
+body.in-game.game-solitaire .sol-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+body.in-game.game-solitaire .sol-heading h1 {
+  margin: 0.25rem 0;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.1;
+}
+body.in-game.game-solitaire .sol-heading p {
+  color: var(--sol-muted);
+  margin: 0.4rem 0 0;
+}
+body.in-game.game-solitaire .sol-kicker {
+  color: var(--sol-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.in-game.game-solitaire .sol-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+body.in-game.game-solitaire .sol-controls button:disabled,
+body.in-game.game-solitaire .sol-bottom button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+body.in-game.game-solitaire .sol-status {
+  min-height: 3rem;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+  border-left: 3px solid var(--sol-accent);
+  background: #1b4a3e;
+  line-height: 1.4;
+}
+body.in-game.game-solitaire .sol-board {
+  --sol-gap: clamp(3px, 1vw, 12px);
+  --sol-stack: clamp(19px, 3vw, 30px);
+  width: 100%;
+  padding: clamp(0.45rem, 1.4vw, 1rem);
+  border: 1px solid #4d806a;
+  border-radius: 0.8rem;
+  background: #15523e;
+  box-shadow: inset 0 0 50px #06251e66;
+}
+body.in-game.game-solitaire .sol-top-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--sol-gap);
+  align-items: end;
+}
+body.in-game.game-solitaire .sol-draw-group,
+body.in-game.game-solitaire .sol-foundations {
+  display: contents;
+}
+body.in-game.game-solitaire .sol-foundation:first-child {
+  grid-column: 4;
+}
+body.in-game.game-solitaire .sol-pile {
+  min-width: 0;
+}
+body.in-game.game-solitaire .sol-pile-label {
+  display: block;
+  min-height: 1.3rem;
+  color: #c3ded3;
+  font-size: clamp(0.54rem, 1vw, 0.7rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+body.in-game.game-solitaire .sol-card,
+body.in-game.game-solitaire .sol-foundation,
+body.in-game.game-solitaire .sol-stock,
+body.in-game.game-solitaire .sol-placeholder,
+body.in-game.game-solitaire .sol-empty {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  border: 1px solid #b1cfc455;
+  border-radius: clamp(3px, 0.7vw, 8px);
+  font-family: inherit;
+}
+body.in-game.game-solitaire button.sol-card,
+body.in-game.game-solitaire .sol-foundation,
+body.in-game.game-solitaire .sol-stock,
+body.in-game.game-solitaire .sol-empty {
+  cursor: pointer;
+}
+body.in-game.game-solitaire .sol-placeholder,
+body.in-game.game-solitaire .sol-empty,
+body.in-game.game-solitaire .sol-foundation,
+body.in-game.game-solitaire .sol-stock {
+  background: #0b382d;
+  color: #9ec7b8;
+}
+body.in-game.game-solitaire .sol-foundation {
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  font-weight: 700;
+}
+body.in-game.game-solitaire .sol-card-face {
+  background: #fffdf6;
+  border-color: #e5e4d8;
+  box-shadow: 0 2px 4px #06251e55;
+}
+body.in-game.game-solitaire .sol-card-face.sol-red {
+  color: #b02636;
+}
+body.in-game.game-solitaire .sol-card-face.sol-black {
+  color: #172d35;
+}
+body.in-game.game-solitaire .sol-card-corner {
+  position: absolute;
+  top: 5%;
+  left: 8%;
+  display: grid;
+  justify-items: center;
+  font-size: clamp(0.65rem, 2vw, 1.2rem);
+  font-weight: 900;
+  line-height: 0.96;
+}
+body.in-game.game-solitaire .sol-card-corner span {
+  font-size: 0.85em;
+}
+body.in-game.game-solitaire .sol-card-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.2rem, 4vw, 2.8rem);
+  line-height: 1;
+}
+body.in-game.game-solitaire .sol-card-back,
+body.in-game.game-solitaire .sol-stock.has-cards {
+  border: 3px solid #e8eee1;
+  background: repeating-linear-gradient(45deg, #1d5271 0 5px, #2d7493 5px 10px);
+  color: #eaf3f2;
+}
+body.in-game.game-solitaire .sol-stock {
+  font-size: clamp(1.1rem, 4vw, 2.3rem);
+  font-weight: 700;
+}
+body.in-game.game-solitaire .sol-stock:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+body.in-game.game-solitaire .sol-card.is-selected,
+body.in-game.game-solitaire .sol-foundation.is-selected {
+  outline: 3px solid #ffdc72;
+  outline-offset: -3px;
+  z-index: 20;
+}
+body.in-game.game-solitaire .sol-card:focus-visible,
+body.in-game.game-solitaire .sol-stock:focus-visible,
+body.in-game.game-solitaire .sol-foundation:focus-visible,
+body.in-game.game-solitaire .sol-empty:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  z-index: 30;
+}
+body.in-game.game-solitaire .sol-tableau {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--sol-gap);
+  margin-top: clamp(0.8rem, 2vw, 1.4rem);
+}
+body.in-game.game-solitaire .sol-column {
+  position: relative;
+  min-width: 0;
+  min-height: calc((100cqw - 6 * var(--sol-gap)) / 7 * 1.4 + max(0, var(--count) - 1) * var(--sol-stack));
+}
+body.in-game.game-solitaire .sol-column > .sol-card {
+  position: absolute;
+  top: calc(var(--i) * var(--sol-stack));
+  left: 0;
+}
+body.in-game.game-solitaire .sol-column > .sol-card-back {
+  pointer-events: none;
+}
+body.in-game.game-solitaire .sol-empty {
+  color: #a1c9b8;
+  border-style: dashed;
+  font-weight: 800;
+}
+body.in-game.game-solitaire .sol-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+body.in-game.game-solitaire .sol-bottom p {
+  flex: 1 1 250px;
+  margin: 0;
+  color: var(--sol-muted);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+@media (max-width: 700px) {
+  body.in-game.game-solitaire .sol-content {
+    padding: 0.7rem;
+  }
+  body.in-game.game-solitaire .sol-heading {
+    flex-wrap: wrap;
+  }
+  body.in-game.game-solitaire .sol-board {
+    --sol-stack: 21px;
+  }
+  body.in-game.game-solitaire .sol-card-corner {
+    font-size: clamp(0.58rem, 3vw, 0.9rem);
+  }
+  body.in-game.game-solitaire .sol-card-center {
+    font-size: clamp(1rem, 5vw, 1.7rem);
+  }
+}

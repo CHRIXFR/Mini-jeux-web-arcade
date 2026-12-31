@@ -34,6 +34,72 @@ test('Mastermind compte chaque couleur une seule fois après les positions exact
   assert.deepEqual(scoreGuess(['r', 'b', 'v', 'j'], ['o', 'o', 'o', 'o']), { exact: 0, misplaced: 0 });
 });
 
+test('Solitaire distribue 52 cartes et respecte les déplacements, les retournements et l’annulation', async () => {
+  const { SolitaireGame } = await import(pathToFileURL(path.join(webRoot, 'games/solitaire/index.js')).href);
+  const game = new SolitaireGame(() => 0);
+  assert.equal(game.state.stock.length, 24);
+  assert.deepEqual(
+    game.state.tableau.map((pile) => pile.length),
+    [1, 2, 3, 4, 5, 6, 7]
+  );
+  assert.deepEqual(
+    game.state.tableau.map((pile) => pile.filter((card) => card.faceUp).length),
+    [1, 1, 1, 1, 1, 1, 1]
+  );
+  const all = [...game.state.stock, ...game.state.tableau.flat()];
+  assert.equal(new Set(all.map((card) => `${card.rank}-${card.suit}`)).size, 52);
+  const ace = { type: 'tableau', column: 0, index: 0 };
+  assert.equal(game.move(ace, { type: 'foundation', column: 1 }), false);
+  assert.equal(game.move(ace, { type: 'foundation', column: 0 }), true);
+  assert.equal(game.state.foundations[0][0].rank, 1);
+  assert.equal(game.undo(), true);
+  assert.equal(game.state.tableau[0][0].rank, 1);
+
+  const card = (suit, rank, faceUp = true) => ({ suit, rank, faceUp });
+  game.state.tableau = [
+    [card('pique', 8, false), card('coeur', 7), card('trefle', 6)],
+    [card('pique', 8)],
+    [],
+    [],
+    [],
+    [],
+    [],
+  ];
+  assert.equal(game.move({ type: 'tableau', column: 0, index: 1 }, { type: 'tableau', column: 1 }), true);
+  assert.equal(game.state.tableau[0][0].faceUp, true);
+  assert.equal(game.state.tableau[1].length, 3);
+  assert.equal(game.move({ type: 'tableau', column: 1, index: 1 }, { type: 'tableau', column: 2 }), false);
+  assert.equal(game.undo(), true);
+  assert.equal(game.state.tableau[0][0].faceUp, false);
+  assert.equal(game.move({ type: 'tableau', column: 0, index: 0 }, { type: 'tableau', column: 1 }), false);
+  game.state.tableau[2] = [card('coeur', 8)];
+  assert.equal(game.move({ type: 'tableau', column: 0, index: 1 }, { type: 'tableau', column: 2 }), false);
+});
+
+test('Solitaire recycle la pioche dans le bon ordre et détecte la victoire', async () => {
+  const { SolitaireGame } = await import(pathToFileURL(path.join(webRoot, 'games/solitaire/index.js')).href);
+  const game = new SolitaireGame(() => 0);
+  const initial = { ...game.state.stock.at(-1) };
+  for (let i = 0; i < 24; i++) assert.equal(game.draw(), true);
+  assert.equal(game.state.stock.length, 0);
+  assert.equal(game.draw(), true);
+  assert.equal(game.state.waste.length, 0);
+  assert.equal(game.draw(), true);
+  assert.deepEqual({ ...game.state.waste.at(-1), faceUp: false }, initial);
+  assert.equal(game.undo(), true);
+  assert.equal(game.undo(), true);
+  assert.equal(game.state.waste.length, 24);
+  game.state.foundations = ['pique', 'coeur', 'trefle', 'carreau'].map((suit) =>
+    Array.from({ length: 13 }, (_, i) => ({ suit, rank: i + 1, faceUp: true }))
+  );
+  game.state.waste = [game.state.foundations[3].pop()];
+  assert.equal(game.won, false);
+  assert.equal(game.move({ type: 'waste', index: 0 }, { type: 'foundation', column: 3 }), true);
+  assert.equal(game.won, true);
+  assert.equal(game.undo(), true);
+  assert.equal(game.won, false);
+});
+
 test('chaque jeu possède une feuille CSS locale et autonome', () => {
   for (const game of registry) {
     assert.equal(path.dirname(game.module), path.dirname(game.stylesheet), game.id);

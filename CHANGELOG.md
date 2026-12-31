@@ -2,6 +2,10 @@
 
 Les changements notables du projet sont consignés ici. Les messages de commits `News:` restent affichés dans l’interface quand l’API GitHub est disponible, mais ce fichier constitue la référence versionnée.
 
+## [2.0.6] — 2026-12-31
+
+- Ajout du Solitaire Klondike avec pioche, fondations, déplacements tactiles et annulation des coups.
+
 ## [2.0.5] — 2026-12-31
 
 - Ajout de Mastermind en solo ou à deux joueurs sur le même appareil, avec couleurs répétées et indices après chaque essai.

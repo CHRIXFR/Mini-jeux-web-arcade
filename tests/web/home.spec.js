@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-test('le décor, la borne, le plateau et les 18 cartes sont visibles', async ({ page }) => {
+test('le décor, la borne, le plateau et les 19 cartes sont visibles', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?test=true#/');
   await expect(page.locator('.hero-title')).toContainText('Petits jeux.');
@@ -9,9 +9,9 @@ test('le décor, la borne, le plateau et les 18 cartes sont visibles', async ({ 
   await expect(page.locator('.hero-mountain')).toHaveCount(2);
   await expect(page.locator('#featured-title')).toHaveText('Tetris');
   await expect(page.locator('.featured-board .feature-block')).toHaveCount(3);
-  await expect(page.locator('.game-card .game-icon')).toHaveCount(18);
-  await expect(page.locator('.game-cta')).toHaveCount(18);
-  await expect(page.locator('.game-index').last()).toHaveText('18');
+  await expect(page.locator('.game-card .game-icon')).toHaveCount(19);
+  await expect(page.locator('.game-cta')).toHaveCount(19);
+  await expect(page.locator('.game-index').last()).toHaveText('19');
   await expect(page.locator('#home-page')).toBeVisible();
   const layout = await page.evaluate(async () => {
     const fonts = await document.fonts.load('600 18px Outfit');

@@ -1,10 +1,10 @@
 const { test, expect } = require('@playwright/test');
 
 test.describe('nouveau socle web', () => {
-  test('accueil rend le registre des 18 jeux', async ({ page }) => {
+  test('accueil rend le registre des 19 jeux', async ({ page }) => {
     await page.goto('/?test=true#/');
     await expect(page.locator('.games-grid')).toBeVisible();
-    await expect(page.locator('.game-card')).toHaveCount(18);
+    await expect(page.locator('.game-card')).toHaveCount(19);
     await expect(page.locator('#main-title')).toContainText('Arcade');
   });
 
@@ -104,7 +104,7 @@ test.describe('nouveau socle web', () => {
     expect(await page.locator('[onclick]').count()).toBe(0);
   });
 
-  test('les 18 entrées du registre peuvent être montées', async ({ page }) => {
+  test('les 19 entrées du registre peuvent être montées', async ({ page }) => {
     test.slow();
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -125,6 +125,7 @@ test.describe('nouveau socle web', () => {
       'uno',
       'suite-logique',
       'mastermind',
+      'solitaire',
       'bataille-navale',
       'echecs',
     ];

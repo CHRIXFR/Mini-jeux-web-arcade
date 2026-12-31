@@ -23,6 +23,7 @@ const GAMES = [
   ['uno', 'UNO', '.uno-game-container'],
   ['suite-logique', 'Suite Logique', '.sl-game-container'],
   ['mastermind', 'Mastermind', '.mmind-shell'],
+  ['solitaire', 'Solitaire', '.sol-shell'],
   ['bataille-navale', 'Bataille navale', '.bn-shell'],
   ['echecs', 'Échecs', '.ec-game-container, .ec-board'],
 ];
