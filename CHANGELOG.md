@@ -2,6 +2,11 @@
 
 Les changements notables du projet sont consignés ici. Les messages de commits `News:` restent affichés dans l’interface quand l’API GitHub est disponible, mais ce fichier constitue la référence versionnée.
 
+## [2.0.5] — 2026-12-31
+
+- Ajout de Mastermind en solo ou à deux joueurs sur le même appareil, avec couleurs répétées et indices après chaque essai.
+- Mise à jour du cache hors ligne et des audits pour inclure le nouveau jeu.
+
 ## [2.0.4] — 2026-12-31
 
 - Ajout de la Bataille navale contre l’ordinateur ou à deux joueurs sur le même appareil, avec placement manuel ou aléatoire des navires.

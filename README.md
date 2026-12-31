@@ -36,6 +36,7 @@ Ouvrez [l’arcade locale](http://localhost:8081/). Au démarrage, le serveur g�
 | 🎲 **421** | Dés / Arcade | Jouez en solo (score attack) ou en duel local 2 joueurs avec tie-break |
 | 🃏 **UNO** | Cartes / Stratégie | Jouez en local 2/3/4 joueurs ou en solo contre une IA |
 | 🧠 **Suite Logique** | Réflexion | Complétez des suites en mode forme, chiffre ou mixte sur 10 questions |
+| 🎯 **Mastermind** | Logique | Décodez une combinaison en solo ou choisie par un joueur en local |
 | 🚢 **Bataille navale** | Stratégie | Placez votre flotte et affrontez l’ordinateur ou un joueur en local |
 | ♟️ **Échecs** | Stratégie | Affrontez un joueur local ou une IA à 3 niveaux sur un échiquier interactif |
 

@@ -180,6 +180,18 @@
     "testId": "game-suite-logique"
   },
   {
+    "id": "mastermind",
+    "name": "Mastermind",
+    "icon": "🎯",
+    "category": "logique",
+    "difficulty": "Solo / Local",
+    "description": "Décodez une combinaison de couleurs en dix essais.",
+    "module": "games/mastermind/index.js",
+    "stylesheet": "games/mastermind/style.css",
+    "assets": [],
+    "testId": "game-mastermind"
+  },
+  {
     "id": "bataille-navale",
     "name": "Bataille navale",
     "icon": "🚢",

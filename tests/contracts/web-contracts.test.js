@@ -26,6 +26,14 @@ test('chaque module de jeu exporte mount', async () => {
   }
 });
 
+test('Mastermind compte chaque couleur une seule fois après les positions exactes', async () => {
+  const { scoreGuess } = await import(pathToFileURL(path.join(webRoot, 'games/mastermind/index.js')).href);
+  assert.deepEqual(scoreGuess(['r', 'r', 'b', 'v'], ['r', 'b', 'r', 'j']), { exact: 1, misplaced: 2 });
+  assert.deepEqual(scoreGuess(['r', 'b', 'b', 'v'], ['b', 'r', 'r', 'r']), { exact: 0, misplaced: 2 });
+  assert.deepEqual(scoreGuess(['r', 'r', 'r', 'r'], ['r', 'r', 'r', 'r']), { exact: 4, misplaced: 0 });
+  assert.deepEqual(scoreGuess(['r', 'b', 'v', 'j'], ['o', 'o', 'o', 'o']), { exact: 0, misplaced: 0 });
+});
+
 test('chaque jeu possède une feuille CSS locale et autonome', () => {
   for (const game of registry) {
     assert.equal(path.dirname(game.module), path.dirname(game.stylesheet), game.id);

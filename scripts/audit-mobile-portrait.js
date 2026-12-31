@@ -22,6 +22,7 @@ const GAMES = [
   ['421', '421'],
   ['uno', 'UNO'],
   ['suite-logique', 'Suite Logique'],
+  ['mastermind', 'Mastermind'],
   ['bataille-navale', 'Bataille navale'],
   ['echecs', 'Échecs'],
 ];
@@ -42,6 +43,7 @@ const MAIN_SELECTORS = {
   421: '.d421-game-container',
   uno: '.uno-game-container',
   'suite-logique': '.sl-game-container',
+  mastermind: '.mmind-shell',
   'bataille-navale': '.bn-shell',
   echecs: '.ec-game-container, .ec-board',
 };

@@ -22,6 +22,7 @@ const GAMES = [
   ['421', '421', '.d421-game-container'],
   ['uno', 'UNO', '.uno-game-container'],
   ['suite-logique', 'Suite Logique', '.sl-game-container'],
+  ['mastermind', 'Mastermind', '.mmind-shell'],
   ['bataille-navale', 'Bataille navale', '.bn-shell'],
   ['echecs', 'Échecs', '.ec-game-container, .ec-board'],
 ];
